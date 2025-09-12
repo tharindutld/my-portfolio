@@ -1307,7 +1307,7 @@ footer p {
         display: flex !important;
         flex-direction: column !important;
         height: 100% !important;
-        padding: 1rem 0 !important;
+        padding: 5rem 0 1rem 0 !important; /* Added top padding for spacing */
         overflow-y: auto !important;
     }
     
@@ -1343,7 +1343,8 @@ footer p {
     .nav-link:hover,
     .nav-link.active {
         color: white !important;
-        background: rgba(255, 255, 255, 0.1) !important;
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-left: 3px solid var(--primary-color) !important;
     }
     
     .nav-link i {
@@ -1488,11 +1489,13 @@ footer p {
         display: none !important;
         opacity: 0 !important;
         transition: opacity 0.3s ease !important;
+        pointer-events: none !important;
     }
     
     .sidebar-overlay.active {
         display: block !important;
         opacity: 1 !important;
+        pointer-events: auto !important; /* FIXED: overlay clickable */
     }
     
     /* Mobile toggle button - FIXED POSITIONING */
@@ -1501,7 +1504,7 @@ footer p {
         align-items: center !important;
         justify-content: center !important;
         position: fixed !important;
-        top: 4rem !important; /* Moved down to avoid browser nav */
+        top: 1rem !important;   /* FIXED: moved up */
         left: 1rem !important;
         width: 45px !important;
         height: 45px !important;
@@ -1535,7 +1538,7 @@ footer p {
     }
     
     .mobile-toggle {
-        top: 3.5rem !important; /* Slightly higher on very small screens */
+        top: 1rem !important; /* Keep toggle at top */
         left: 0.8rem !important;
         width: 40px !important;
         height: 40px !important;
@@ -1573,7 +1576,7 @@ footer p {
 /* Extra small screens (iPhone SE, etc.) */
 @media (max-width: 375px) {
     .mobile-toggle {
-        top: 3rem !important;
+        top: 1rem !important; /* keep toggle high */
         left: 0.5rem !important;
         width: 38px !important;
         height: 38px !important;
