@@ -299,27 +299,30 @@ html {
 
 @media (max-width: 480px) {
   .sidebar-actions {
-    position: relative;       /* not fixed, allow flow */
-    flex-direction: row;      /* horizontal layout */
-    flex-wrap: wrap;
-    justify-content: center;
+    position: fixed;        /* stick to bottom */
+    bottom: 0;
+    left: 0;
+    width: 100%;            /* full width */
+    flex-direction: row;    /* horizontal layout */
+    justify-content: space-around;
     align-items: center;
-    width: 100%;              /* full width */
-    padding: 0.5rem;
-    margin-top: 0;
-    overflow-x: auto;         /* allow horizontal scroll if needed */
+    padding: 0.5rem 0;
+    margin-top: 0;          /* remove auto push */
+    background: rgba(0,0,0,0.8); /* optional: semi-transparent background */
+    z-index: 999;           /* stay on top */
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.25);
+  }
+
+  .cv-download-btn, .theme-toggle, .social-links {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
   }
 
   .social-links {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;          /* wrap icons to next line */
-    overflow-x: auto;
-  }
-
-  .cv-download-btn {
-    width: auto;
-    margin: 0.3rem auto;
+    gap: 0.3rem;
   }
 }
 
