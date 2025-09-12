@@ -1284,7 +1284,7 @@ footer p {
     /* Ensure sidebar is always present in DOM but hidden by default */
     .sidebar {
         position: fixed !important;
-        top: 0 !important;
+        top: 0px !important;
         left: 0 !important;
         width: 280px !important;
         height: 100vh !important;
