@@ -66,7 +66,7 @@ mobileToggle.addEventListener('click', () => {
     }
 });
 
-
+ 
 // Separate functions for clarity and reuse
 function openMenu(sidebar, overlay, mobileToggleIcon) {
     sidebar.classList.add('active');
@@ -273,7 +273,7 @@ function handleSubmit(event) {
     // Send email via EmailJS
     emailjs.sendForm('service_1w01g7f', 'template_60kd3bs', event.target, 'n38aGb8H0yHek0ih5')
         .then(function() {
-            showNotification(`Thank you, ${name}! Your message has been sent. I'll get back to you soon.`, 'success');
+            showNotification(`Thank you, ${name} ! Your message has been sent. I'll get back to you soon.`, 'success');
             event.target.reset();
         }, function(error) {
             showNotification('Failed to send message. Please try again later.', 'error');
