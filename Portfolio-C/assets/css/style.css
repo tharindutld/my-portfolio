@@ -297,6 +297,32 @@ html {
   }
 }
 
+@media (max-width: 480px) {
+  .sidebar-actions {
+    position: relative;       /* not fixed, allow flow */
+    flex-direction: row;      /* horizontal layout */
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;              /* full width */
+    padding: 0.5rem;
+    margin-top: 0;
+    overflow-x: auto;         /* allow horizontal scroll if needed */
+  }
+
+  .social-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;          /* wrap icons to next line */
+    overflow-x: auto;
+  }
+
+  .cv-download-btn {
+    width: auto;
+    margin: 0.3rem auto;
+  }
+}
+
 
 
 /* Social Links in Sidebar */
