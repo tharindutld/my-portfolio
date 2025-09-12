@@ -289,7 +289,7 @@ html {
   .social-links {
     justify-content: center;
     gap: 0.3rem;
-    margin: 0.5rem 0;
+    margin-bottom: 1rem;
   }
 
   .social-links a {
