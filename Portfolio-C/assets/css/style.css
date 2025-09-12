@@ -174,8 +174,8 @@ html {
 }
 
 /* Sidebar actions */
-/* Sidebar actions */
 .sidebar-actions {
+    
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -184,8 +184,6 @@ html {
   width: 100%;
   padding: 1rem;
   z-index: 999; /* must be higher than other elements */
-  box-sizing: border-box;
-  background: rgba(0,0,0,0.85);
 }
 
 /* CV Download Button */
@@ -205,7 +203,6 @@ html {
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.9rem;
-  margin-bottom: 0.5rem;
 }
 
 .cv-download-btn i {
@@ -231,7 +228,6 @@ html {
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  margin-bottom: 0.5rem;
 }
 
 .theme-toggle:hover {
@@ -267,46 +263,43 @@ html {
   transform: translateY(-2px);
 }
 
-/* 📱 Mobile tweaks: fixed bottom bar */
+/* 📱 Mobile tweaks */
 @media (max-width: 480px) {
   .sidebar-actions {
-    position: fixed;          /* stick to bottom */
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    flex-direction: row;      /* horizontal layout */
-    justify-content: space-around;
+    flex-direction: row;        /* horizontal layout */
+    flex-wrap: wrap;            /* wrap buttons */
+    justify-content: center;    /* center horizontally */
     align-items: center;
-    flex-wrap: nowrap;
     gap: 0.5rem;
-    margin-top: 0;            /* remove auto push */
-    padding: 0.5rem 0.8rem;
-    background: rgba(0,0,0,0.85);
-    z-index: 999;
-    overflow-x: auto;         /* scroll horizontally if needed */
-    -webkit-overflow-scrolling: touch; /* smooth on iOS */
+    margin-top: 1rem;           /* remove auto push */
+    padding: 0.5rem;
   }
 
-  .cv-download-btn,
-  .theme-toggle,
-  .social-links a {
+  .cv-download-btn {
+    max-width: none;            /* allow flexible width */
     width: auto;
-    max-width: none;
     font-size: 0.85rem;
-    padding: 0.5rem 0.8rem;
-    margin: 0;
-    flex: 0 0 auto;
-    white-space: nowrap;      /* prevent wrapping */
+    padding: 0.7rem 1rem;
+    margin: 0 auto;             /* center */
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
   }
 
   .social-links {
-    flex-direction: row;
     justify-content: center;
     gap: 0.3rem;
-    margin: 0;
+    margin: 0.5rem 0;
+  }
+
+  .social-links a {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
   }
 }
-
 
 
 
