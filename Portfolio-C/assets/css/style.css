@@ -572,6 +572,43 @@ html {
     margin: 0;
 }
 
+/* 📱 Mobile responsive styles */
+@media (max-width: 768px) {
+  .about-highlights {
+    grid-template-columns: 1fr; /* stack items in 1 column */
+  }
+
+  .highlight {
+    padding: 0.8rem;
+    gap: 0.6rem;
+  }
+
+  .highlight i {
+    font-size: 1.2rem;
+  }
+
+  .highlight h4 {
+    font-size: 0.95rem;
+  }
+
+  .highlight p {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .highlight {
+    flex-direction: column; /* stack icon above text */
+    align-items: center;
+    text-align: center;
+  }
+
+  .highlight i {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.4rem;
+  }
+}
+
 .experience-cards {
     display: grid;
     gap: 1.5rem;
