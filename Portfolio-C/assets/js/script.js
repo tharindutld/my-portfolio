@@ -546,3 +546,4 @@ const Portfolio = {
 
 // Initialize the entire application
 Portfolio.init();
+
