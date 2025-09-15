@@ -477,68 +477,109 @@ const Portfolio = {
     },
 
     handleSubmit(event) {
-        event.preventDefault();
-        const formData = new FormData(event.target);
-        const name = formData.get('name');
-        const email = formData.get('email');
-        const subject = formData.get('subject');
-        const message = formData.get('message');
-        
-        if (!name || !email || !subject || !message) {
-            this.showNotification('Please fill in all required fields.', 'error');
-            return;
-        }
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            this.showNotification('Please enter a valid email address.', 'error');
-            return;
-        }
+    event.preventDefault();
+    
+    // Clear all previous inline error messages
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
 
-        const submitBtn = event.target.querySelector('.form-submit');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        submitBtn.disabled = true;
+    const formData = new FormData(event.target);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const subject = formData.get('subject');
+    const message = formData.get('message');
+    
+     // Simple validation
+    if (!name || !email || !subject || !message) {
+        showNotification('Please fill in all required fields.', 'error');
+        return;
+    }
 
-        emailjs.sendForm('service_1w01g7f', 'template_60kd3bs', event.target, 'n38aGb8H0yHek0ih5')
-            .then(() => {
-                this.showNotification(`Thank you, ${name}! Your message has been sent. I'll get back to you soon.`, 'success');
-                event.target.reset();
-            })
-            .catch((error) => {
-                this.showNotification('Failed to send message. Please try again later.', 'error');
-                console.error(error);
-            })
-            .finally(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            });
-    },
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        showNotification('Please enter a valid email address.', 'error');
+        return;
+    }
+
+    // Show loading state
+    const submitBtn = event.target.querySelector('.form-submit');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    submitBtn.disabled = true;
+
+    // Send email via EmailJS
+    emailjs.sendForm('service_1w01g7f', 'template_60kd3bs', event.target, 'n38aGb8H0yHek0ih5')
+        .then(function() {
+            showNotification(`Thank you, ${name}! Your message has been sent. I'll get back to you soon.`, 'success');
+            event.target.reset();
+        }, function(error) {
+            showNotification('Failed to send message. Please try again later.', 'error');
+            console.error(error);
+        })
+        .finally(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+   
+},
 
     showNotification(message, type = 'success') {
-        const existingNotifications = document.querySelectorAll('.notification');
-        existingNotifications.forEach(notification => notification.remove());
-
-        const notification = document.createElement('div');
-        notification.className = `notification ${type}`;
-        let icon = type === 'error' ? 'fas fa-exclamation-circle' : type === 'info' ? 'fas fa-info-circle' : 'fas fa-check-circle';
-
-        notification.innerHTML = `<i class="${icon}"></i><span>${message}</span>`;
-        notification.style.cssText = `
-            position: fixed; top: 20px; right: 20px; padding: 1rem 1.5rem;
-            border-radius: 10px; color: white; font-weight: 500; z-index: 10000;
-            transform: translateX(100%); transition: transform 0.3s ease;
-            display: flex; align-items: center; gap: 0.5rem; min-width: 300px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            ${type === 'success' ? 'background: linear-gradient(135deg, #10b981, #059669);' : ''}
-            ${type === 'error' ? 'background: linear-gradient(135deg, #ef4444, #dc2626);' : ''}
-            ${type === 'info' ? 'background: linear-gradient(135deg, #3b82f6, #2563eb);' : ''}
-        `;
-        document.body.appendChild(notification);
-        setTimeout(() => { notification.style.transform = 'translateX(0)'; }, 100);
+         // Remove existing notifications
+    const existingNotifications = document.querySelectorAll('.notification');
+    existingNotifications.forEach(notification => notification.remove());
+    
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    
+    // Set icon based on type
+    let icon = 'fas fa-check-circle';
+    if (type === 'error') icon = 'fas fa-exclamation-circle';
+    if (type === 'info') icon = 'fas fa-info-circle';
+    
+    notification.innerHTML = `
+        <i class="${icon}"></i>
+        <span>${message}</span>
+    `;
+    
+    // Add styles
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 1rem 1.5rem;
+        border-radius: 10px;
+        color: white;
+        font-weight: 500;
+        z-index: 10000;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 300px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        ${type === 'success' ? 'background: linear-gradient(135deg, #10b981, #059669);' : ''}
+        ${type === 'error' ? 'background: linear-gradient(135deg, #ef4444, #dc2626);' : ''}
+        ${type === 'info' ? 'background: linear-gradient(135deg, #3b82f6, #2563eb);' : ''}
+    `;
+    
+    // Add to page
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 100);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        notification.style.transform = 'translateX(100%)';
         setTimeout(() => {
-            notification.style.transform = 'translateX(100%)';
-            setTimeout(() => { if (notification.parentNode) notification.remove(); }, 300);
-        }, 5000);
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 300);
+    }, 5000);
     }
 };
 
