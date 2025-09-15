@@ -83,14 +83,12 @@ const Portfolio = {
 
     toggleMobileSidebar() {
         const sidebar = document.querySelector('.sidebar');
-        const overlay = document.querySelector('.sidebar-overlay');
-        const isOpen = sidebar.classList.contains('active');
+  const overlay = document.querySelector('.sidebar-overlay');
+  const toggle = document.querySelector('.mobile-toggle');
 
-        if (isOpen) {
-            this.closeMobileSidebar();
-        } else {
-            this.openMobileSidebar();
-        }
+  sidebar.classList.toggle('active');
+  overlay.classList.toggle('active');
+  toggle.classList.toggle('active'); // animate hamburger to "X"
     },
 
     openMobileSidebar() {
@@ -104,16 +102,16 @@ const Portfolio = {
         mobileToggleIcon.className = 'fas fa-times';
     },
 
-    closeMobileSidebar() {
-        const sidebar = document.querySelector('.sidebar');
-        const overlay = document.querySelector('.sidebar-overlay');
-        const mobileToggleIcon = document.querySelector('.mobile-toggle i');
+  closeMobileSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+  const toggle = document.querySelector('.mobile-toggle');
 
-        sidebar.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-        mobileToggleIcon.className = 'fas fa-bars';
-    },
+  sidebar.classList.remove('active');
+  overlay.classList.remove('active');
+  toggle.classList.remove('active'); // reset hamburger
+},
+
 
     handleWindowResize() {
         const sidebar = document.querySelector('.sidebar');
