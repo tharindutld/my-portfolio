@@ -58,15 +58,34 @@ html {
     width: 280px;
     height: 100vh;
     /* full viewport height */
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
     padding: 2rem 1.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease;
+    overflow-y: auto;      /* enables vertical scrolling */
 
 }
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #1e1e2f;  /* same as sidebar background */
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
 
 
 /* Hidden state for mobile */
@@ -1480,11 +1499,11 @@ html {
    Footer
 ========================= */
 footer {
-    background: var(--card-bg);
+    background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
     border-top: 1px solid var(--border-color);
     padding: 1.5rem 2rem;
     text-align: center;
-    color: var(--secondary-text);
+    color: whitesmoke;
     font-size: 0.9rem;
     position: sticky;
     bottom: 0;
@@ -1506,7 +1525,7 @@ footer .social-links {
 }
 
 footer .social-link {
-    color: var(--primary-color);
+    
     font-size: 1.4rem;
     transition: all 0.3s ease;
     position: relative;
