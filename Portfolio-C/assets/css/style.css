@@ -20,8 +20,7 @@
     --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
     --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-    --bg-secondary: #eee; /* unfilled bar color */
-    --gradient-primary: linear-gradient(90deg, #6a11cb, #2575fc); /* filled bar */
+    
 }
 
 [data-theme="dark"] {
@@ -930,6 +929,7 @@ html {
 
 .skill-bar {
     flex: 1;
+    min-width: 100px; /* or 80% for responsive */
     height: 8px;
     background: var(--bg-secondary);
     border-radius: 4px;
@@ -938,9 +938,8 @@ html {
 
 .skill-progress {
     height: 100%;
-    background: var(--gradient-primary);
     border-radius: 4px;
-    width: 0%;
+    width: 50%;
     transition: width 2s ease-in-out;
     background: linear-gradient(90deg, #6a11cb, #2575fc);
     background: -webkit-linear-gradient(90deg, #6a11cb, #2575fc); /* Safari */
