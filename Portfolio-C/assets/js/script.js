@@ -705,10 +705,19 @@ function addPerformanceMonitoring() {
   });
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.skill-progress').forEach(bar => {
-    const percent = bar.dataset.percent;
-    bar.style.width = percent;
-  });
+document.addEventListener("DOMContentLoaded", () => {
+    // Select all elements with the class 'skill-progress'
+    const progressBars = document.querySelectorAll('.skill-progress');
+
+    // Iterate over each progress bar
+    progressBars.forEach(bar => {
+        // Get the percentage value from the data-width attribute
+        const width = bar.getAttribute('data-width');
+        
+        // Use a setTimeout to create a slight delay, ensuring the animation runs
+        setTimeout(() => {
+            bar.style.width = width + '%';
+        }, 100);
+    });
 });
 

@@ -883,6 +883,7 @@ html {
 }
 
 /* Skills Section */
+
 .skills-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -929,7 +930,6 @@ html {
 
 .skill-bar {
     flex: 1;
-    min-width: 100px; /* or 80% for responsive */
     height: 8px;
     background: var(--bg-secondary);
     border-radius: 4px;
@@ -939,10 +939,10 @@ html {
 .skill-progress {
     height: 100%;
     border-radius: 4px;
-    width: 50%;
+    width: 0%;
     transition: width 2s ease-in-out;
     background: linear-gradient(90deg, #6a11cb, #2575fc);
-    background: -webkit-linear-gradient(90deg, #6a11cb, #2575fc); /* Safari */
+    
 }
 
 .skill-percentage {
