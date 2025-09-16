@@ -1,564 +1,708 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tharindu - Portfolio</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.ico">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-</head>
-<body>
-
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/images/favicon.ico"
+    />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
     <div class="mobile-toggle">
-        <span></span>
-        <span></span>
-        <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
-
 
     <!-- Vertical Navigation Sidebar -->
     <nav class="sidebar">
-        <div class="sidebar-content">
-            <!-- Logo/Name Section -->
-            <div class="logo-section">
-                <div class="profile-pic">
-                    <img src="assets/images/profile.jpg" alt="Tharindu Dissanayake">
-                </div>
-                <h3 class="name">Tharindu Dissanayake</h3>
-                <p class="title">IT Student | Developer in the Making</p>
-            </div>
-
-                
-
-            <!-- Navigation Menu -->
-            <ul class="nav-menu">
-
-                <li><a href="#home" class="nav-link active" data-section="home" ><i class="fas fa-home"></i><span>Home</span></a></li>
-                <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-user"></i><span>About</span></a></li>
-                <li><a href="#skills" class="nav-link" data-section="skills"><i class="fas fa-code"></i><span>Skills</span></a></li>
-                <li><a href="#projects" class="nav-link" data-section="projects"><i class="fas fa-briefcase"></i><span>Projects</span></a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
-            </ul>
-
-            <!-- Action Buttons -->
-            <div class="sidebar-actions">
-                <button class="cv-download-btn" onclick="downloadCV()">
-                    <i class="fas fa-download"></i>
-                    <span>Download CV</span>
-                </button>
-                <button class="theme-toggle" onclick="toggleTheme()">
-                    <i class="fas fa-moon"></i>
-                </button>
-
-                <!-- Social Links -->
-            <div class="social-links">
-                <a href="https://linktr.ee/tharindutld" target="_blank" class="contact-link text-green-600 hover:text-green-800">
-                    <i class="fas fa-link"></i>
-                    <span>Linktree</span> 
-                </a>
-
-            </div>
-
-            
-            </div>
+      <div class="sidebar-content">
+        <!-- Logo/Name Section -->
+        <div class="logo-section">
+          <div class="profile-pic">
+            <img src="assets/images/profile.jpg" alt="Tharindu Dissanayake" />
+          </div>
+          <h3 class="name">Tharindu Dissanayake</h3>
+          <p class="title">IT Student | Developer in the Making</p>
         </div>
+
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+          <li>
+            <a href="#home" class="nav-link active" data-section="home"
+              ><i class="fas fa-home"></i><span>Home</span></a
+            >
+          </li>
+          <li>
+            <a href="#about" class="nav-link" data-section="about"
+              ><i class="fas fa-user"></i><span>About</span></a
+            >
+          </li>
+          <li>
+            <a href="#skills" class="nav-link" data-section="skills"
+              ><i class="fas fa-code"></i><span>Skills</span></a
+            >
+          </li>
+          <li>
+            <a href="#projects" class="nav-link" data-section="projects"
+              ><i class="fas fa-briefcase"></i><span>Projects</span></a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-section="contact"
+              ><i class="fas fa-envelope"></i><span>Contact</span></a
+            >
+          </li>
+        </ul>
+
+        <!-- Action Buttons -->
+        <div class="sidebar-actions">
+          <button class="cv-download-btn" onclick="downloadCV()">
+            <i class="fas fa-download"></i>
+            <span>Download CV</span>
+          </button>
+          <button class="theme-toggle" onclick="toggleTheme()">
+            <i class="fas fa-moon"></i>
+          </button>
+
+          <!-- Social Links -->
+          <div class="social-links">
+            <a
+              href="https://linktr.ee/tharindutld"
+              target="_blank"
+              class="contact-link text-green-600 hover:text-green-800"
+            >
+              <i class="fas fa-link"></i>
+              <span>Linktree</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <!-- Mobile Navigation Toggle -->
-            <!-- <button class="mobile-toggle" aria-label="Toggle Menu">
+    <!-- <button class="mobile-toggle" aria-label="Toggle Menu">
                 <i class="fas fa-bars"></i>
             </button> -->
 
     <!-- Main Content Area -->
     <main class="main-content">
-        <!-- Home/Hero Section -->
-        <section id="home" class="section hero active">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">
-                        <span class="greeting">Hello, I'm</span>
-                        <span class="name-highlight">Tharindu </span>
-                        <span class="role">IT Undergraduate • Emerging Developer</span>
-                    </h1>
-                    <p class="hero-description">
-                        Passionate about technology and eager to contribute to innovative projects. 
-                        Currently pursuing my IT degree while building practical skills through 
-                        personal projects and continuous learning.
-                    </p>
-                    <div class="hero-stats">
-                        <div class="stat">
-                            <span class="stat-number">2+</span>
-                            <span class="stat-label">Years Study</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number">5+</span>
-                            <span class="stat-label">Projects</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number">5+</span>
-                            <span class="stat-label">Technologies</span>
-                        </div>
-                    </div>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-eye"></i>
-                            View My Work
-                        </a>
-                        <a href="#contact" class="btn btn-secondary">
-                            <i class="fas fa-paper-plane"></i>
-                            Let's Talk
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="floating-card">
-                        <div class="code-snippet">
-                            <div class="code-header">
-                                <span class="dot red"></span>
-                                <span class="dot yellow"></span>
-                                <span class="dot green"></span>
-                            </div>
-                            <div class="code-content">
-                                <div class="code-line"><span class="keyword">class</span> <span class="class-name">ITStudent</span> {</div>
-                                <div class="code-line">  <span class="property">skills</span>: [<span class="string">'Java', 'React', 'MySQL'</span>]</div>
-                                <div class="code-line">  <span class="property">passion</span>: <span class="string">'Technology'</span></div>
-                                <div class="code-line">  <span class="property">goal</span>: <span class="string">'Internship'</span></div>
-                                <div class="code-line">}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <!-- Home/Hero Section -->
+      <section id="home" class="section hero active">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1 class="hero-title">
+              <span class="greeting">Hello, I'm</span>
+              <span class="name-highlight">Tharindu </span>
+              <span class="role">IT Undergraduate • Emerging Developer</span>
+            </h1>
+            <p class="hero-description">
+              Passionate about technology and eager to contribute to innovative
+              projects. Currently pursuing my IT degree while building practical
+              skills through personal projects and continuous learning.
+            </p>
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-number">2+</span>
+                <span class="stat-label">Years Study</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">5+</span>
+                <span class="stat-label">Projects</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">5+</span>
+                <span class="stat-label">Technologies</span>
+              </div>
             </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-subtitle">Get to know me better</p>
+            <div class="hero-buttons">
+              <a
+                href="#projects"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fas fa-eye"></i>
+                View My Work
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <i class="fas fa-paper-plane"></i>
+                Let's Talk
+              </a>
             </div>
-            <div class="about-grid">
-                <div class="about-text">
-                    <h3>Who am I?</h3>
-                    <p>I'm a motivated IT undergraduate with a strong foundation in programming, web development, and database management. My journey in technology began with curiosity about how software works, and has evolved into a genuine passion for creating solutions that make a difference.</p>
-                    <p>Currently I'm in my final year of IT studies, I've gained hands-on experience through coursework and personal projects. I'm particularly interested in software development and building innovative, user-centric applications and am always eager to learn new technologies.</p>
-                    <div class="about-highlights">
-                        <div class="highlight">
-                            <i class="fas fa-graduation-cap"></i>
-                            <div>
-                                <h4>Education</h4>
-                                <p>Bachelor of Information Technology (UG) - UCSC</p>
-                            </div>
-                        </div>
-                        <div class="highlight">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Location</h4>
-                                <p>Kurunegala, North Western Province, LK</p>
-                            </div>
-                        </div>
-                        <div class="highlight">
-                            <i class="fas fa-heart"></i>
-                            <div>
-                                <h4>Interests</h4>
-                                <p>Web development, Problem Solving & Algorithms, Learning New Technologies </p>
-                            </div>
-                        </div>
-                    </div>
+          </div>
+          <div class="hero-visual">
+            <div class="floating-card">
+              <div class="code-snippet">
+                <div class="code-header">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
                 </div>
-                <div class="about-visual">
-                    <div class="experience-cards">
-                        <div class="exp-card">
-                            <i class="fas fa-code"></i>
-                            <h4>Frontend Development</h4>
-                            <p>React, HTML5, CSS3, JavaScript(ES6+)</p>
-                        </div>
-                        <div class="exp-card">
-                            <i class="fas fa-server"></i>
-                            <h4>Backend Development</h4>
-                            <p>Node.js, Java, PHP</p>
-                        </div>
-                        <div class="exp-card">
-                            <i class="fas fa-database"></i>
-                            <h4>Database</h4>
-                            <p>MySQL, MongoDB</p>
-                        </div>
-                    </div>
+                <div class="code-content">
+                  <div class="code-line">
+                    <span class="keyword">class</span>
+                    <span class="class-name">ITStudent</span> {
+                  </div>
+                  <div class="code-line">
+                    <span class="property">skills</span>: [<span class="string"
+                      >'Java', 'React', 'MySQL'</span
+                    >]
+                  </div>
+                  <div class="code-line">
+                    <span class="property">passion</span>:
+                    <span class="string">'Technology'</span>
+                  </div>
+                  <div class="code-line">
+                    <span class="property">goal</span>:
+                    <span class="string">'Internship'</span>
+                  </div>
+                  <div class="code-line">}</div>
                 </div>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="section">
-            <div class="section-header">
-                <h2 class="section-title">Technical Skills</h2>
-                <p class="section-subtitle">Technologies I work with</p>
+      <!-- About Section -->
+      <section id="about" class="section">
+        <div class="section-header">
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">Get to know me better</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <h3>Who am I?</h3>
+            <p>
+              I'm a motivated IT undergraduate with a strong foundation in
+              programming, web development, and database management. My journey
+              in technology began with curiosity about how software works, and
+              has evolved into a genuine passion for creating solutions that
+              make a difference.
+            </p>
+            <p>
+              Currently I'm in my final year of IT studies, I've gained hands-on
+              experience through coursework and personal projects. I'm
+              particularly interested in software development and building
+              innovative, user-centric applications and am always eager to learn
+              new technologies.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                  <h4>Education</h4>
+                  <p>Bachelor of Information Technology (UG) - UCSC</p>
+                </div>
+              </div>
+              <div class="highlight">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <h4>Location</h4>
+                  <p>Kurunegala, North Western Province, LK</p>
+                </div>
+              </div>
+              <div class="highlight">
+                <i class="fas fa-heart"></i>
+                <div>
+                  <h4>Interests</h4>
+                  <p>
+                    Web development, Problem Solving & Algorithms, Learning New
+                    Technologies
+                  </p>
+                </div>
+              </div>
             </div>
-            <div class="skills-container">
-                
-
-
-                <div class="skills-grid">
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fab fa-html5"></i>
-                        </div>
-                        <h3>HTML5</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                            <span class="skill-percentage">85%</span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fab fa-css3-alt"></i>
-                        </div>
-                        <h3>CSS3</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="85"></div>
-                            </div>
-                            <span class="skill-percentage">80%</span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fab fa-js-square"></i>
-                        </div>
-                        <h3>JavaScript</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="75"></div>
-                            </div>
-                            <span class="skill-percentage">75%</span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fab fa-react"></i>
-                        </div>
-                        <h3>React</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="70"></div>
-                            </div>
-                            <span class="skill-percentage">70%</span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fab fa-node-js"></i>
-                        </div>
-                        <h3>Node.js</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="65"></div>
-                            </div>
-                            <span class="skill-percentage">60%</span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fab fa-java"></i>
-                        </div>
-                        <h3>Java</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                            <span class="skill-percentage">60%</span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fas fa-server"></i>
-                        </div>
-                        <h3>MySQL</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                            <span class="skill-percentage">70%</span>
-                        </div>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <h3>MongoDB</h3>
-                        <div class="skill-level">
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-width="80"></div>
-                            </div>
-                            <span class="skill-percentage">60%</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="other-skills">
-                    <h3>Other Technologies</h3>
-                    <div class="tech-tags">
-                        <span class="tech-tag">Tailwind CSS</span>
-                        <span class="tech-tag">Bootstrap</span>
-                        <span class="tech-tag">jQuery</span>
-                        <span class="tech-tag">Express.js</span>
-                        <span class="tech-tag">PHP</span>
-                        <span class="tech-tag">Git / Github</span>
-                        <span class="tech-tag">Postman</span>
-                        <span class="tech-tag">REST APIs</span>
-                        <span class="tech-tag">JSON</span>
-                        <span class="tech-tag">Deployment</span>
-                    </div>
-                </div>
+          </div>
+          <div class="about-visual">
+            <div class="experience-cards">
+              <div class="exp-card">
+                <i class="fas fa-code"></i>
+                <h4>Frontend Development</h4>
+                <p>React, HTML5, CSS3, JavaScript(ES6+)</p>
+              </div>
+              <div class="exp-card">
+                <i class="fas fa-server"></i>
+                <h4>Backend Development</h4>
+                <p>Node.js, Java, PHP</p>
+              </div>
+              <div class="exp-card">
+                <i class="fas fa-database"></i>
+                <h4>Database</h4>
+                <p>MySQL, MongoDB</p>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-            <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Some of my recent work and academic projects</p>
+      <!-- Skills Section -->
+      <section id="skills" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">Technologies I work with</p>
+        </div>
+        <div class="skills-container">
+          <div class="skills-grid">
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fab fa-html5"></i>
+              </div>
+              <h3>HTML5</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="80"></div>
+                </div>
+                <span class="skill-percentage">85%</span>
+              </div>
             </div>
-            <div class="projects-grid">
-                <div class="project-card featured">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://soapyride.vercel.app/" class="project-link" title="Live Demo" target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/tharindutld/projects/tree/de8469166c375e1ec8133ded39f45b89a5bb365c/SoapyRide" class="project-link" title="GitHub" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <i class="fas fa-car-side project-icon"></i>
-
-                    </div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <h3>Car Wash Service</h3>
-                            <span class="project-status">Featured</span>
-                        </div>
-                        <p>JWT-based user auth, booking with form validation, Secure contact form integration & responsive UI with MUI and custom styling.</p>
-                        <div class="tech-stack">
-                            <span class="tech">React</span>
-                            <span class="tech">Node.js</span>
-                            <span class="tech">Express.js</span>
-                            <span class="tech">MongoDB</span>
-                        </div>
-                    </div>
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fab fa-css3-alt"></i>
+              </div>
+              <h3>CSS3</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="85"></div>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://movieexplorerapp-ten.vercel.app/" class="project-link" title="Live Demo" target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/tharindutld/movieexplorerapp.git" class="project-link" title="GitHub" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <i class="fas fa-clapperboard project-icon"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Movie Explorer App</h3>
-                        <p>Movie search app using public API with responsive UI and routing.</p>
-                        <div class="tech-stack">
-                            <span class="tech">React</span>
-                            <span class="tech">HTML</span>
-                            <span class="tech">CSS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://autohub-project.onrender.com/" class="project-link" title="Live Demo" target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/tharindutld/my-projects/tree/004667234311e4baa403f4f219e1a35471165011/Auto-hub" class="project-link" title="GitHub" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <i class="fas fa-cogs project-icon"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Autohub</h3>
-                        <p>This is a web platform where users can enter their vehicle details to manage services and repairs, such as engine oil changes and filter replacements.</p>
-                        <div class="tech-stack">
-                            <span class="tech">HTML</span>
-                            <span class="tech">CSS</span>
-                            <span class="tech">PHP</span>
-                            <span class="tech">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://projects-zeta-snowy.vercel.app/" class="project-link" title="Live Demo" target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/tharindutld/my-projects/tree/004667234311e4baa403f4f219e1a35471165011/Weather%20App" class="project-link" title="GitHub" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <i class="fas fa-cloud-sun project-icon"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>Weather App</h3>
-                        <p>Real time weather info via OpenWeatherMap API.</p>
-                        <div class="tech-stack">
-                            <span class="tech">HTML</span>
-                            <span class="tech">CSS</span>
-                            <span class="tech">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
+                <span class="skill-percentage">80%</span>
+              </div>
             </div>
-            
-           <div class="more-projects">
-                <a href="https://github.com/tharindutld/my-projects.git" target="_blank">
-                    <button class="btn btn-outline">
-                        <i class="fab fa-github"></i>
-                        View All Projects on GitHub
-                    </button>
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fab fa-js-square"></i>
+              </div>
+              <h3>JavaScript</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="75"></div>
+                </div>
+                <span class="skill-percentage">75%</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fab fa-react"></i>
+              </div>
+              <h3>React</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="70"></div>
+                </div>
+                <span class="skill-percentage">70%</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fab fa-node-js"></i>
+              </div>
+              <h3>Node.js</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="65"></div>
+                </div>
+                <span class="skill-percentage">60%</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fab fa-java"></i>
+              </div>
+              <h3>Java</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="80"></div>
+                </div>
+                <span class="skill-percentage">60%</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fas fa-server"></i>
+              </div>
+              <h3>MySQL</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="80"></div>
+                </div>
+                <span class="skill-percentage">70%</span>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="fas fa-database"></i>
+              </div>
+              <h3>MongoDB</h3>
+              <div class="skill-level">
+                <div class="skill-bar">
+                  <div class="skill-progress" data-width="80"></div>
+                </div>
+                <span class="skill-percentage">60%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="other-skills">
+            <h3>Other Technologies</h3>
+            <div class="tech-tags">
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">Bootstrap</span>
+              <span class="tech-tag">jQuery</span>
+              <span class="tech-tag">Express.js</span>
+              <span class="tech-tag">PHP</span>
+              <span class="tech-tag">Git / Github</span>
+              <span class="tech-tag">Postman</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">JSON</span>
+              <span class="tech-tag">Deployment</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Some of my recent work and academic projects
+          </p>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card featured">
+            <div class="project-image">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a
+                    href="https://soapyride.vercel.app/"
+                    class="project-link"
+                    title="Live Demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="https://github.com/tharindutld/projects/tree/de8469166c375e1ec8133ded39f45b89a5bb365c/SoapyRide"
+                    class="project-link"
+                    title="GitHub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <i class="fas fa-car-side project-icon"></i>
+            </div>
+            <div class="project-content">
+              <div class="project-header">
+                <h3>Car Wash Service</h3>
+                <span class="project-status">Featured</span>
+              </div>
+              <p>
+                JWT-based user auth, booking with form validation, Secure
+                contact form integration & responsive UI with MUI and custom
+                styling.
+              </p>
+              <div class="tech-stack">
+                <span class="tech">React</span>
+                <span class="tech">Node.js</span>
+                <span class="tech">Express.js</span>
+                <span class="tech">MongoDB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a
+                    href="https://movieexplorerapp-ten.vercel.app/"
+                    class="project-link"
+                    title="Live Demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="https://github.com/tharindutld/movieexplorerapp.git"
+                    class="project-link"
+                    title="GitHub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <i class="fas fa-clapperboard project-icon"></i>
+            </div>
+            <div class="project-content">
+              <h3>Movie Explorer App</h3>
+              <p>
+                Movie search app using public API with responsive UI and
+                routing.
+              </p>
+              <div class="tech-stack">
+                <span class="tech">React</span>
+                <span class="tech">HTML</span>
+                <span class="tech">CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a
+                    href="https://autohub-project.onrender.com/"
+                    class="project-link"
+                    title="Live Demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="https://github.com/tharindutld/my-projects/tree/004667234311e4baa403f4f219e1a35471165011/Auto-hub"
+                    class="project-link"
+                    title="GitHub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <i class="fas fa-cogs project-icon"></i>
+            </div>
+            <div class="project-content">
+              <h3>Autohub</h3>
+              <p>
+                This is a web platform where users can enter their vehicle
+                details to manage services and repairs, such as engine oil
+                changes and filter replacements.
+              </p>
+              <div class="tech-stack">
+                <span class="tech">HTML</span>
+                <span class="tech">CSS</span>
+                <span class="tech">PHP</span>
+                <span class="tech">MySQL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">
+              <div class="project-overlay">
+                <div class="project-links">
+                  <a
+                    href="https://projects-zeta-snowy.vercel.app/"
+                    class="project-link"
+                    title="Live Demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fas fa-external-link-alt"></i>
+                  </a>
+                  <a
+                    href="https://github.com/tharindutld/my-projects/tree/004667234311e4baa403f4f219e1a35471165011/Weather%20App"
+                    class="project-link"
+                    title="GitHub"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <i class="fas fa-cloud-sun project-icon"></i>
+            </div>
+            <div class="project-content">
+              <h3>Weather App</h3>
+              <p>Real time weather info via OpenWeatherMap API.</p>
+              <div class="tech-stack">
+                <span class="tech">HTML</span>
+                <span class="tech">CSS</span>
+                <span class="tech">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="more-projects">
+          <a
+            href="https://github.com/tharindutld/my-projects.git"
+            target="_blank"
+          >
+            <button class="btn btn-outline">
+              <i class="fab fa-github"></i>
+              View All Projects on GitHub
+            </button>
+          </a>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="section-header">
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-subtitle">
+            Ready to discuss internship opportunities
+          </p>
+        </div>
+        <div class="contact-container">
+          <div class="contact-info">
+            <div class="contact-card">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Email</h4>
+                <p>tharindutld@gmail.com</p>
+                <a href="mailto:tharindutld@gmail.com" class="contact-link"
+                  >Send Email</a
+                >
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-details">
+                <h4>Phone</h4>
+                <p>+94 71 910 8628</p>
+                <a href="tel:+94123456789" class="contact-link">Call Now |</a>
+                <!-- WhatsApp option -->
+                <a
+                  href="https://wa.me/94719108628"
+                  target="_blank"
+                  class="contact-link"
+                  >WhatsApp</a
+                >
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-icon">
+                <i class="fab fa-linkedin"></i>
+              </div>
+              <div class="contact-details">
+                <h4>LinkedIn</h4>
+                <p>Connect with me</p>
+                <a
+                  href="https://www.linkedin.com/in/tharindul-dissanayake"
+                  class="contact-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >View Profile
                 </a>
+              </div>
             </div>
+          </div>
 
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-            <div class="section-header">
-                <h2 class="section-title">Let's Work Together</h2>
-                <p class="section-subtitle">Ready to discuss internship opportunities</p>
-            </div>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <p>tharindutld@gmail.com</p>
-                            <a href="mailto:tharindutld@gmail.com" class="contact-link">Send Email</a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Phone</h4>
-                            <p>+94 71 910 8628</p>
-                            <a href="tel:+94123456789" class="contact-link">Call Now |</a>
-                            <!-- WhatsApp option -->
-                            <a href="https://wa.me/94719108628" target="_blank" class="contact-link">WhatsApp</a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>LinkedIn</h4>
-                            <p>Connect with me</p>
-                            <a href="https://www.linkedin.com/in/tharindul-dissanayake" class="contact-link" target="_blank" rel="noopener noreferrer">View Profile </a>
-                        </div>
-                    </div>
+          <div class="contact-form-container">
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name *</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="first & last name"
+                    required
+                  />
+                  <span class="error-msg"></span>
                 </div>
-                
-                <div class="contact-form-container">
-                    <form class="contact-form" onsubmit="handleSubmit(event)">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Name *</label>
-                                <input type="text" id="name" name="name" placeholder="first & last name" required>
-                                <span class="error-msg"></span>
-                                
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email *</label>
-                                <input type="email" id="email" name="email" required>
-                                 <span class="error-msg"></span>
-                                
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject *</label>
-                            <input type="text" id="subject" name="subject" required>
-                             <span class="error-msg"></span>
-                            
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message *</label>
-                            <textarea id="message" name="message" required rows="6"></textarea>
-                             <span class="error-msg"></span>
-                        </div>
-                        <button type="submit" class="btn btn-primary form-submit">
-                            <i class="fas fa-paper-plane"></i>
-                            Send Message
-                        </button>
-
-                        <!-- Success/Error Message Placeholder -->
-                        <div id="form-message" class="form-message"></div>
-
-                    </form>
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" required />
+                  <span class="error-msg"></span>
                 </div>
-            </div>
-        </section>
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject *</label>
+                <input type="text" id="subject" name="subject" required />
+                <span class="error-msg"></span>
+              </div>
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows="6"
+                ></textarea>
+                <span class="error-msg"></span>
+              </div>
+              <button type="submit" class="btn btn-primary form-submit">
+                <i class="fas fa-paper-plane"></i>
+                Send Message
+              </button>
 
-        <section>
-                <footer>
-                    <p>&copy; 2025 Tharinduld. All rights reserved.</p>
-                    <div class="social-links">
-                        <a href="https://github.com/tharindutld/my-projects.git" class="social-link" target="_blank">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/tharindul-dissanayake" class="social-link" target="_blank">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://twitter.com/tharindu_ld" class="social-link" target="_blank">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="mailto:tharindutld@gmail.com" class="social-link">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                </footer>
+              <!-- Success/Error Message Placeholder -->
+              <div id="form-message" class="form-message"></div>
+            </form>
+          </div>
+        </div>
+      </section>
 
-        </section>
-
-        
+      <section>
+        <footer>
+          <p>&copy; 2025 Tharinduld. All rights reserved.</p>
+          <div class="social-links">
+            <a
+              href="https://github.com/tharindutld/my-projects.git"
+              class="social-link"
+              target="_blank"
+            >
+              <i class="fab fa-github"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tharindul-dissanayake"
+              class="social-link"
+              target="_blank"
+            >
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a
+              href="https://twitter.com/tharindu_ld"
+              class="social-link"
+              target="_blank"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="mailto:tharindutld@gmail.com" class="social-link">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </footer>
+      </section>
     </main>
-
 
     <!-- Mobile Sidebar Overlay -->
     <div class="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
 
-    
-
     <script src="assets/js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-</body>
+  </body>
 </html>
