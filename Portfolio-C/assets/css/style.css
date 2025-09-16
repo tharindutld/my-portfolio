@@ -20,6 +20,8 @@
     --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
     --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    --bg-secondary: #eee; /* unfilled bar color */
+    --gradient-primary: linear-gradient(90deg, #6a11cb, #2575fc); /* filled bar */
 }
 
 [data-theme="dark"] {
@@ -940,6 +942,8 @@ html {
     border-radius: 4px;
     width: 0%;
     transition: width 2s ease-in-out;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    background: -webkit-linear-gradient(90deg, #6a11cb, #2575fc); /* Safari */
 }
 
 .skill-percentage {
@@ -1402,29 +1406,7 @@ html {
         font-size: 0.8rem;
     }
 
-    .skill-bar {
-    flex: 1;
-    height: 8px;
-    background: var(--bg-secondary);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.skill-progress {
-    height: 100%;
-    background: var(--gradient-primary);
-    border-radius: 4px;
-    width: 0%;
-    transition: width 2s ease-in-out;
-}
-
-.skill-percentage {
-    font-weight: 600;
-    color: var(--primary-color);
-    font-size: 0.9rem;
-    min-width: 35px;
-}
-
+    
 
 }
 
@@ -1458,31 +1440,6 @@ html {
         padding: 0.4rem 0.8rem;
         font-size: 0.8rem;
     }
-
-    .skill-bar {
-    flex: 1;
-    height: 8px;
-    background: var(--bg-secondary);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.skill-progress {
-    height: 100%;
-    background: var(--gradient-primary);
-    border-radius: 4px;
-    width: 0%;
-    transition: width 2s ease-in-out;
-}
-
-.skill-percentage {
-    font-weight: 600;
-    color: var(--primary-color);
-    font-size: 0.9rem;
-    min-width: 35px;
-}
-
-
 }
 
 /* Animations */

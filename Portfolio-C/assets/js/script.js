@@ -704,3 +704,10 @@ function addPerformanceMonitoring() {
     }
   });
 }
+
+window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.skill-progress').forEach(bar => {
+        const value = bar.dataset.value; // e.g., 85
+        bar.style.width = value + '%';
+    });
+});
