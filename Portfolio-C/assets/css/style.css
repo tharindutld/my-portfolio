@@ -49,8 +49,7 @@ html {
 }
 
 /* Vertical Sidebar Navigation */
-/* Sidebar */
-/* Default sidebar visible */
+
 .sidebar {
     position: fixed;
     top: 0;
@@ -66,9 +65,7 @@ html {
     box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease;
 
-
 }
-
 
 
 /* Hidden state for mobile */
@@ -1404,6 +1401,31 @@ html {
     .code-snippet {
         font-size: 0.8rem;
     }
+
+    .skill-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 2s ease-in-out;
+}
+
+.skill-percentage {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    min-width: 35px;
+}
+
+
 }
 
 @media (max-width: 480px) {
@@ -1436,6 +1458,31 @@ html {
         padding: 0.4rem 0.8rem;
         font-size: 0.8rem;
     }
+
+    .skill-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 2s ease-in-out;
+}
+
+.skill-percentage {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    min-width: 35px;
+}
+
+
 }
 
 /* Animations */
