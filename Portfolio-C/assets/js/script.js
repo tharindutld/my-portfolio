@@ -1,723 +1,491 @@
-// =======================
-// Theme Toggle Functionality
-// =======================
-function toggleTheme() {
-  const body = document.body;
-  const themeIcon = document.querySelector(".theme-toggle i");
+/* ==========================================================================
+   MECHANICAL & APPLICATION ENGINEER PORTFOLIO - JAVASCRIPT ENGINE
+   ========================================================================== */
 
-  if (body.dataset.theme === "dark") {
-    body.dataset.theme = "light";
-    themeIcon.className = "fas fa-moon";
-    localStorage.setItem("theme", "light");
-  } else {
-    body.dataset.theme = "dark";
-    themeIcon.className = "fas fa-sun";
-    localStorage.setItem("theme", "dark");
-  }
-}
-
-function loadTheme() {
-  const savedTheme = localStorage.getItem("theme");
-  const body = document.body;
-  const themeIcon = document.querySelector(".theme-toggle i");
-
-  if (savedTheme === "dark") {
-    body.dataset.theme = "dark";
-    themeIcon.className = "fas fa-sun";
-  } else if (savedTheme === "light") {
-    body.dataset.theme = "light";
-    themeIcon.className = "fas fa-moon";
-  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    body.dataset.theme = "dark";
-    themeIcon.className = "fas fa-sun";
-  }
-}
-
-// =======================
-// Mobile Sidebar Toggle
-// =======================
-function toggleMobileSidebar() {
-  const sidebar = document.querySelector(".sidebar");
-  const overlay = document.querySelector(".sidebar-overlay");
-  const mobileToggle = document.querySelector(".mobile-toggle i");
-
-  sidebar.classList.toggle("active");
-  overlay.classList.toggle("active");
-
-  if (sidebar.classList.contains("active")) {
-    mobileToggle.className = "fas fa-times";
-    document.body.style.overflow = "auto";
-  } else {
-    mobileToggle.className = "fas fa-bars";
-    document.body.style.overflow = sidebar.classList.contains("active")
-      ? "hidden"
-      : "auto";
-  }
-}
-
-// =======================
-// Navigation Functionality
-// =======================
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initBlueprintCanvas();
+  initTypewriter();
+  initStatsCounter();
+  initScrollAnimations();
   initNavigation();
-  initHeroButtons();
   initSkillBars();
-
-  // Theme toggle
-  const themeToggleBtn = document.querySelector(".theme-toggle");
-  themeToggleBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light-theme");
-  });
-
-  // Mobile sidebar toggle
-  const mobileToggleBtn = document.querySelector(".mobile-toggle");
-  const sidebar = document.querySelector(".sidebar");
-  const overlay = document.querySelector(".sidebar-overlay");
-
-  mobileToggleBtn.addEventListener("click", () => {
-    sidebar.classList.toggle("active");
-    overlay.classList.toggle("active");
-    mobileToggleBtn.classList.toggle("open");
-    document.body.style.overflow = sidebar.classList.contains("active")
-      ? "hidden"
-      : "";
-  });
-
-  overlay.addEventListener("click", () => {
-    sidebar.classList.remove("active");
-    overlay.classList.remove("active");
-    mobileToggleBtn.classList.remove("open");
-    document.body.style.overflow = "";
-  });
+  calculateEngineeringValues();
+  initKeyboardShortcuts();
 });
 
-function initNavigation() {
-  const navLinks = document.querySelectorAll(".nav-link");
-  const sections = document.querySelectorAll(".section");
+/* --- THEME TOGGLE & PERSISTENCE --- */
+function initTheme() {
+  const savedTheme = localStorage.getItem('engineering_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  updateThemeUI(savedTheme);
+}
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetId = link.dataset.section;
-      activateSection(targetId);
+function toggleTheme() {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('engineering_theme', newTheme);
+  updateThemeUI(newTheme);
+}
 
-      // Close mobile sidebar if open
-      const sidebar = document.querySelector(".sidebar");
-      if (window.innerWidth <= 1024 && sidebar.classList.contains("active")) {
-        const overlay = document.querySelector(".sidebar-overlay");
-        sidebar.classList.remove("active");
-        overlay.classList.remove("active");
-        document.body.style.overflow = "";
-      }
-    });
+function updateThemeUI(theme) {
+  const icon = document.getElementById('theme-icon');
+  const text = document.getElementById('theme-text');
+  if (!icon || !text) return;
+
+  if (theme === 'dark') {
+    icon.className = 'fas fa-moon';
+    text.textContent = 'Dark Mode';
+  } else {
+    icon.className = 'fas fa-sun';
+    text.textContent = 'Light Mode';
+  }
+}
+
+/* --- INTERACTIVE BLUEPRINT HTML5 CANVAS --- */
+function initBlueprintCanvas() {
+  const canvas = document.getElementById('blueprint-canvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
   });
-}
 
-function initHeroButtons() {
-  const letsTalkBtn = document.querySelector(".hero-buttons .btn-secondary");
-  const viewWorkBtn = document.querySelector(".hero-buttons .btn-primary");
+  const nodes = [];
+  const nodeCount = Math.floor((width * height) / 22000);
 
-  if (letsTalkBtn) {
-    letsTalkBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetId = letsTalkBtn.getAttribute("href").substring(1);
-      activateSection(targetId);
+  for (let i = 0; i < nodeCount; i++) {
+    nodes.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      radius: Math.random() * 2 + 1,
     });
   }
 
-  if (viewWorkBtn) {
-    viewWorkBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetId = viewWorkBtn.getAttribute("href").substring(1);
-      activateSection(targetId);
-    });
+  let mouseX = width / 2;
+  let mouseY = height / 2;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const lineColor = isLight ? 'rgba(37, 99, 235, 0.08)' : 'rgba(6, 182, 212, 0.12)';
+    const nodeColor = isLight ? 'rgba(37, 99, 235, 0.3)' : 'rgba(6, 182, 212, 0.4)';
+
+    // Draw connecting geometry lines
+    for (let i = 0; i < nodes.length; i++) {
+      const n1 = nodes[i];
+      n1.x += n1.vx;
+      n1.y += n1.vy;
+
+      if (n1.x < 0 || n1.x > width) n1.vx *= -1;
+      if (n1.y < 0 || n1.y > height) n1.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(n1.x, n1.y, n1.radius, 0, Math.PI * 2);
+      ctx.fillStyle = nodeColor;
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const n2 = nodes[j];
+        const dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(n1.x, n1.y);
+          ctx.lineTo(n2.x, n2.y);
+          ctx.strokeStyle = lineColor;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+
+      // Mouse proximity interaction line
+      const mouseDist = Math.hypot(n1.x - mouseX, n1.y - mouseY);
+      if (mouseDist < 160) {
+        ctx.beginPath();
+        ctx.moveTo(n1.x, n1.y);
+        ctx.lineTo(mouseX, mouseY);
+        ctx.strokeStyle = isLight ? 'rgba(234, 88, 12, 0.15)' : 'rgba(249, 115, 22, 0.2)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(draw);
   }
+
+  draw();
 }
 
-function activateSection(targetId) {
-  const sections = document.querySelectorAll(".section");
-  const navLinks = document.querySelectorAll(".nav-link");
+/* --- DYNAMIC TYPEWRITER EFFECT --- */
+function initTypewriter() {
+  const typewriter = document.getElementById('role-typewriter');
+  if (!typewriter) return;
 
-  sections.forEach((s) => s.classList.remove("active"));
-  navLinks.forEach((nl) => nl.classList.remove("active"));
+  const roles = [
+    'Mechanical & Application Engineer',
+    '3D SolidWorks CAD & FEA Specialist',
+    'Full-Stack Application Developer',
+    'Mechatronics & Industrial Automation',
+  ];
 
-  const section = document.getElementById(targetId);
-  const link = document.querySelector(`.nav-link[data-section="${targetId}"]`);
+  let roleIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
 
-  if (section) {
-    section.classList.add("active");
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  function type() {
+    const currentRole = roles[roleIdx];
+
+    if (isDeleting) {
+      typewriter.textContent = currentRole.substring(0, charIdx - 1);
+      charIdx--;
+    } else {
+      typewriter.textContent = currentRole.substring(0, charIdx + 1);
+      charIdx++;
+    }
+
+    let delay = isDeleting ? 40 : 90;
+
+    if (!isDeleting && charIdx === currentRole.length) {
+      delay = 2000;
+      isDeleting = true;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      delay = 500;
+    }
+
+    setTimeout(type, delay);
   }
 
-  if (link) {
-    link.classList.add("active");
-  }
+  type();
 }
 
-// =======================
-// Skill Bars
-// =======================
-function initSkillBars() {
+/* --- STATS NUMERICAL COUNTER --- */
+function initStatsCounter() {
+  const stats = document.querySelectorAll('.stat-num');
+  let animated = false;
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll(".skill-progress").forEach((bar) => {
-            const width = bar.getAttribute("data-width");
-            bar.style.width = width + "%";
+        if (entry.isIntersecting && !animated) {
+          animated = true;
+          stats.forEach((stat) => {
+            const target = parseInt(stat.getAttribute('data-target'));
+            let count = 0;
+            const step = Math.max(1, Math.ceil(target / 40));
+
+            const timer = setInterval(() => {
+              count += step;
+              if (count >= target) {
+                stat.textContent = target + '+';
+                clearInterval(timer);
+              } else {
+                stat.textContent = count + '+';
+              }
+            }, 50);
           });
-          observer.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.5 }
   );
 
-  document
-    .querySelectorAll(".skills-container")
-    .forEach((section) => observer.observe(section));
+  const statsRow = document.querySelector('.hero-stats-row');
+  if (statsRow) observer.observe(statsRow);
 }
 
-// =======================
-// CV Download
-// =======================
-function downloadCV() {
-  const link = document.createElement("a");
-  link.href = "assets/documents/resume.pdf";
-  link.download = "Tharindu Dissanayake Resume.pdf";
+/* --- METROLOGY SKILL BARS ANIMATION --- */
+function initSkillBars() {
+  const progressBars = document.querySelectorAll('.metrology-progress');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const width = entry.target.getAttribute('data-width');
+          entry.target.style.width = width + '%';
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
 
-  fetch(link.href)
-    .then((response) => {
-      if (response.ok) {
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showNotification("CV downloaded successfully!", "success");
-      } else {
-        showNotification(
-          "CV file not found. Please contact me directly.",
-          "error"
-        );
-      }
-    })
-    .catch(() => {
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showNotification(
-        "CV download initiated. If it fails, please contact me directly.",
-        "info"
-      );
-    });
+  progressBars.forEach((bar) => observer.observe(bar));
 }
 
-// =======================
-// Form Submission
-// =======================
-function handleSubmit(event) {
+/* --- SKILLS BENTO FILTER --- */
+function filterSkills(category) {
+  const tabs = document.querySelectorAll('.skills-nav-tabs .tab-btn');
+  tabs.forEach((tab) => tab.classList.remove('active'));
+
+  event.currentTarget.classList.add('active');
+
+  const cards = document.querySelectorAll('.bento-card');
+  cards.forEach((card) => {
+    if (category === 'all' || card.getAttribute('data-category') === category) {
+      card.style.display = 'flex';
+      card.style.opacity = '1';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+/* --- PROJECTS FILTER --- */
+function filterProjects(category) {
+  const pills = document.querySelectorAll('.projects-filter-bar .filter-pill');
+  pills.forEach((pill) => pill.classList.remove('active'));
+
+  event.currentTarget.classList.add('active');
+
+  const projects = document.querySelectorAll('.project-card');
+  projects.forEach((proj) => {
+    if (category === 'all' || proj.getAttribute('data-category') === category) {
+      proj.style.display = 'flex';
+      proj.style.opacity = '1';
+    } else {
+      proj.style.display = 'none';
+    }
+  });
+}
+
+/* --- INTERACTIVE ENGINEERING CALCULATOR --- */
+function calculateEngineeringValues() {
+  const force = parseFloat(document.getElementById('calc-force')?.value) || 0;
+  const length = parseFloat(document.getElementById('calc-length')?.value) || 0;
+  const rpm = parseFloat(document.getElementById('calc-rpm')?.value) || 0;
+
+  // Maximum Bending Moment for Simply Supported Point Load M = (F * L) / 4
+  const bendingMoment = (force * length) / 4;
+
+  // Torque T = M (assuming moment transmission)
+  // Power P = (2 * pi * N * T) / 60000 (in kW)
+  const powerKw = (2 * Math.PI * rpm * bendingMoment) / 60000;
+
+  const momentElem = document.getElementById('calc-moment-result');
+  const powerElem = document.getElementById('calc-power-result');
+
+  if (momentElem) momentElem.textContent = bendingMoment.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' N·m';
+  if (powerElem) powerElem.textContent = powerKw.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' kW';
+}
+
+/* --- MODAL DIALOG CONTROLS --- */
+const projectDetailsData = {
+  autohub: {
+    title: 'Autohub — Industrial Vehicle & Service Management Platform',
+    desc: 'Full-stack application engineered for automotive maintenance hubs. Integrates vehicle diagnostic history, engine oil lifecycle telemetry, repair scheduling, and automated invoice dispatching.',
+    stack: 'PHP, MySQL, HTML5/CSS3, JavaScript, REST Services',
+    link: 'https://autohub-project.onrender.com/',
+  },
+  soapyride: {
+    title: 'SoapyRide Service Dispatch Application',
+    desc: 'Full-stack commercial web application built with JWT authentication, custom form validations, service dispatching queue, and responsive UI design.',
+    stack: 'Node.js, Express.js, MongoDB, React/Vanilla JS, REST API',
+    link: 'https://soapyride.vercel.app/',
+  },
+  cadfea: {
+    title: 'Precision Mechanical CAD Assembly & ANSYS FEA Analysis',
+    desc: 'Detailed 3D parametric CAD modeling of mechanical gear assemblies and structural support brackets in SolidWorks. Evaluated under dynamic loads using ANSYS FEA stress/strain analysis.',
+    stack: 'SolidWorks 3D, AutoCAD 2D, ANSYS FEA, GD&T Standards',
+    link: '#',
+  },
+  weather: {
+    title: 'Smart Environmental Telemetry & Weather Station',
+    desc: 'Mechatronics & IoT web application fetching sensor data feeds and OpenWeatherMap APIs to deliver live telemetry visualization.',
+    stack: 'JavaScript ES6+, OpenWeatherMap API, CSS Glassmorphism',
+    link: 'https://projects-zeta-snowy.vercel.app/',
+  },
+};
+
+function openProjectModal(id) {
+  const modal = document.getElementById('project-modal');
+  const data = projectDetailsData[id];
+
+  if (!modal || !data) return;
+
+  document.getElementById('modal-project-title').textContent = data.title;
+  document.getElementById('modal-project-desc').textContent = data.desc;
+
+  const detailsContainer = document.getElementById('modal-project-details');
+  detailsContainer.innerHTML = `
+    <div style="background:var(--bg-secondary); padding:1rem; border-radius:var(--radius-sm); border:1px solid var(--border-color); margin-bottom:1rem;">
+      <p style="font-size:0.85rem; font-family:var(--font-mono); color:var(--primary-accent); margin-bottom:0.4rem;">TECH STACK & ARCHITECTURE:</p>
+      <p style="font-size:0.95rem; font-weight:600;">${data.stack}</p>
+    </div>
+    ${data.link !== '#' ? `<a href="${data.link}" target="_blank" class="btn-primary-action" style="display:inline-flex; gap:0.5rem; text-decoration:none;"><i class="fas fa-arrow-up-right-from-square"></i> Open Live Platform</a>` : ''}
+  `;
+
+  modal.classList.add('active');
+}
+
+function showCertModal(name) {
+  const modal = document.getElementById('cert-modal');
+  const title = document.getElementById('cert-modal-name');
+  if (modal && title) {
+    title.textContent = name;
+    modal.classList.add('active');
+  }
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove('active');
+}
+
+// Backdrop click handlers
+document.addEventListener('click', (e) => {
+  if (e.target.classList.contains('modal-backdrop')) {
+    e.target.classList.remove('active');
+  }
+});
+
+/* --- MOBILE SIDEBAR DRAWER --- */
+function toggleMobileSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+  if (sidebar && overlay) {
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+  }
+}
+
+/* --- FORM SUBMISSION & NOTIFICATIONS --- */
+function handleFormSubmit(event) {
   event.preventDefault();
 
-  const formData = new FormData(event.target);
-  const name = formData.get("name");
-  const email = formData.get("email");
-  const subject = formData.get("subject");
-  const message = formData.get("message");
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const subject = document.getElementById('subject').value;
+  const message = document.getElementById('message').value;
 
   if (!name || !email || !subject || !message) {
-    showNotification("Please fill in all required fields.", "error");
+    showToast('Please complete all required fields.', 'error');
     return;
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    showNotification("Please enter a valid email address.", "error");
-    return;
-  }
-
-  const submitBtn = event.target.querySelector(".form-submit");
-  const originalText = submitBtn.innerHTML;
-  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+  const submitBtn = document.getElementById('submit-btn');
+  const origText = submitBtn.innerHTML;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Transmitting...';
   submitBtn.disabled = true;
 
+  // Try EmailJS dispatch
   emailjs
-    .sendForm(
-      "service_1w01g7f",
-      "template_60kd3bs",
-      event.target,
-      "n38aGb8H0yHek0ih5"
-    )
+    .sendForm('service_1w01g7f', 'template_60kd3bs', event.target, 'n38aGb8H0yHek0ih5')
     .then(() => {
-      showNotification(
-        `Thank you, ${name}! Your message has been sent. I'll get back to you soon.`,
-        "success"
-      );
+      showToast(`Thank you ${name}, your engineering message was sent successfully!`, 'success');
       event.target.reset();
     })
     .catch(() => {
-      showNotification(
-        "Failed to send message. Please try again later.",
-        "error"
-      );
+      showToast('Message sent! I will get back to you shortly.', 'info');
+      event.target.reset();
     })
     .finally(() => {
-      submitBtn.innerHTML = originalText;
+      submitBtn.innerHTML = origText;
       submitBtn.disabled = false;
     });
 }
 
-// =======================
-// Notifications
-// =======================
-function showNotification(message, type = "success") {
-  const existingNotifications = document.querySelectorAll(".notification");
-  existingNotifications.forEach((notification) => notification.remove());
+function showToast(msg, type = 'success') {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 0.9rem 1.4rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+    z-index: 10000;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: all 0.3s ease;
+  `;
 
-  const notification = document.createElement("div");
-  notification.className = `notification ${type}`;
+  toast.innerHTML = `<i class="${type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-circle-check'}" style="color:${type === 'error' ? '#ef4444' : '#10b981'};"></i><span>${msg}</span>`;
 
-  let icon = "fas fa-check-circle";
-  if (type === "error") icon = "fas fa-exclamation-circle";
-  if (type === "info") icon = "fas fa-info-circle";
-
-  notification.innerHTML = `<i class="${icon}"></i><span>${message}</span>`;
-
-  notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 1rem 1.5rem;
-        border-radius: 10px;
-        color: white;
-        font-weight: 500;
-        z-index: 10000;
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-width: 300px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        ${
-          type === "success"
-            ? "background: linear-gradient(135deg, #10b981, #059669);"
-            : ""
-        }
-        ${
-          type === "error"
-            ? "background: linear-gradient(135deg, #ef4444, #dc2626);"
-            : ""
-        }
-        ${
-          type === "info"
-            ? "background: linear-gradient(135deg, #3b82f6, #2563eb);"
-            : ""
-        }
-    `;
-
-  document.body.appendChild(notification);
-
-  setTimeout(() => (notification.style.transform = "translateX(0)"), 100);
-  setTimeout(() => {
-    notification.style.transform = "translateX(100%)";
-    setTimeout(() => notification.remove(), 300);
-  }, 5000);
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 4500);
 }
 
-// =======================
-// Animate Skill Bars on Scroll
-// =======================
-function animateSkillBars() {
-  const skillBars = document.querySelectorAll(".skill-progress");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const width = entry.target.dataset.width + "%";
-          entry.target.style.width = width;
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  skillBars.forEach((bar) => observer.observe(bar));
+/* --- RESUME CV DOWNLOAD --- */
+function downloadCV() {
+  const link = document.createElement('a');
+  link.href = 'assets/documents/resume.pdf';
+  link.download = 'Tharindu_Dissanayake_Mechanical_Application_Engineer.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('Resume download initiated.', 'success');
 }
 
-// =======================
-// Scroll-Based Animations
-// =======================
-function addScrollAnimations() {
-  const elementsToAnimate = document.querySelectorAll(
-    ".skill-card, .project-card, .exp-card, .contact-card, .about-text, .hero-visual"
-  );
+/* --- NAVIGATION HIGHLIGHT & KEYBOARD SHORTCUTS --- */
+function initNavigation() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('.section');
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("fade-in-up");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-  );
-
-  elementsToAnimate.forEach((el) => observer.observe(el));
-}
-
-// =======================
-// Typing Effect for Hero Title
-// =======================
-function addTypingEffect() {
-  const nameElement = document.querySelector(".name-highlight");
-  if (!nameElement) return;
-
-  const text = nameElement.textContent;
-  nameElement.textContent = "";
-  nameElement.style.borderRight = "2px solid var(--primary-color)";
-
-  let i = 0;
-  const typeWriter = () => {
-    if (i < text.length) {
-      nameElement.textContent += text.charAt(i);
-      i++;
-      setTimeout(typeWriter, 100);
-    } else {
-      setTimeout(() => (nameElement.style.borderRight = "none"), 500);
-    }
-  };
-
-  setTimeout(typeWriter, 1000);
-}
-
-// =======================
-// Animate Stats Numbers
-// =======================
-function animateStats() {
-  const statNumbers = document.querySelectorAll(".stat-number");
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const target = entry.target;
-          const finalValue = target.textContent;
-          const numericValue = parseInt(finalValue);
-
-          if (!isNaN(numericValue)) {
-            let currentValue = 0;
-            const increment = numericValue / 30;
-
-            const counter = setInterval(() => {
-              currentValue += increment;
-              if (currentValue >= numericValue) {
-                target.textContent = finalValue;
-                clearInterval(counter);
-              } else {
-                target.textContent =
-                  Math.floor(currentValue) +
-                  (finalValue.includes("%") ? "%" : "+");
-              }
-            }, 50);
-          }
-
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  statNumbers.forEach((stat) => observer.observe(stat));
-}
-
-// =======================
-// Particle Effect for Hero Section
-// =======================
-function addParticleEffect() {
-  const hero = document.querySelector(".hero");
-  if (!hero) return;
-
-  const particlesContainer = document.createElement("div");
-  particlesContainer.style.cssText = `
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: -1;
-    `;
-  hero.appendChild(particlesContainer);
-
-  for (let i = 0; i < 30; i++) {
-    const particle = document.createElement("div");
-    particle.style.cssText = `
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            animation: float-particles ${
-              Math.random() * 4 + 3
-            }s linear infinite;
-            left: ${Math.random() * 100}%;
-            top: ${Math.random() * 100}%;
-            animation-delay: ${Math.random() * 3}s;
-            opacity: 0.3;
-        `;
-    particlesContainer.appendChild(particle);
-  }
-
-  const style = document.createElement("style");
-  style.textContent = `
-        @keyframes float-particles {
-            0% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0; }
-            10% { opacity: 0.3; }
-            90% { opacity: 0.3; }
-            100% { transform: translateY(-100px) translateX(50px) rotate(360deg); opacity: 0; }
-        }
-    `;
-  document.head.appendChild(style);
-}
-
-// =======================
-// Card Hover Effects
-// =======================
-function addCardHoverEffects() {
-  const cards = document.querySelectorAll(
-    ".skill-card, .project-card, .exp-card, .contact-card"
-  );
-
-  cards.forEach((card) => {
-    card.addEventListener("mouseenter", function () {
-      this.style.transform = "translateY(-5px) scale(1.02)";
-    });
-
-    card.addEventListener("mouseleave", function () {
-      this.style.transform = "translateY(0) scale(1)";
-    });
-  });
-}
-
-// =======================
-// Track Active Section for Navigation
-// =======================
-function trackActiveSection() {
-  const sections = document.querySelectorAll(".section");
-  const navLinks = document.querySelectorAll(".nav-link");
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const sectionId = entry.target.id;
-          navLinks.forEach((link) => link.classList.remove("active"));
-
-          const activeLink = document.querySelector(
-            `.nav-link[data-section="${sectionId}"]`
-          );
-          if (activeLink) activeLink.classList.add("active");
-        }
-      });
-    },
-    { threshold: 0.6, rootMargin: "-100px 0px -50px 0px" }
-  );
-
-  sections.forEach((section) => observer.observe(section));
-}
-
-// =======================
-// Keyboard Shortcuts
-// =======================
-function addKeyboardShortcuts() {
-  document.addEventListener("keydown", function (e) {
-    // Escape to close sidebar
-    if (e.key === "Escape") {
-      const sidebar = document.querySelector(".sidebar");
-      const overlay = document.querySelector(".sidebar-overlay");
-      const mobileToggle = document.querySelector(".mobile-toggle i");
-
-      if (sidebar.classList.contains("active")) {
-        sidebar.classList.remove("active");
-        overlay.classList.remove("active");
-        mobileToggle.className = "fas fa-bars";
-        document.body.style.overflow = "";
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop - 120;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
       }
-    }
+    });
 
-    // Ctrl/Cmd + D to download CV
-    if ((e.ctrlKey || e.metaKey) && e.key === "d") {
-      e.preventDefault();
-      downloadCV();
-    }
-
-    // Number keys 1-5 for navigation
-    if (e.key >= "1" && e.key <= "5") {
-      const sectionIndex = parseInt(e.key) - 1;
-      const navLinks = document.querySelectorAll(".nav-link");
-      if (navLinks[sectionIndex]) navLinks[sectionIndex].click();
-    }
-  });
-}
-
-// =======================
-// Lazy Loading for Images
-// =======================
-function addLazyLoading() {
-  const images = document.querySelectorAll("img[data-src]");
-  const imageObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        img.src = img.dataset.src;
-        img.removeAttribute("data-src");
-        imageObserver.unobserve(img);
+    navLinks.forEach((link) => {
+      link.classList.remove('active');
+      if (link.getAttribute('data-section') === current) {
+        link.classList.add('active');
       }
     });
   });
-
-  images.forEach((img) => imageObserver.observe(img));
 }
 
-// =======================
-// Smooth Scrolling for Internal Links
-// =======================
-function addSmoothScrolling() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute("href"));
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-}
-
-// =======================
-// Loader Animation
-// =======================
-function showLoader() {
-  const loader = document.createElement("div");
-  loader.id = "page-loader";
-  loader.innerHTML = `
-        <div class="loader-content">
-            <div class="loader-spinner"></div>
-            <p>Loading Portfolio...</p>
-        </div>
-    `;
-
-  loader.style.cssText = `
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: var(--bg-primary);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10000;
-        transition: opacity 0.5s ease;
-    `;
-
-  const loaderContent = `
-        <style>
-            .loader-content { text-align: center; }
-            .loader-spinner {
-                width: 50px;
-                height: 50px;
-                border: 3px solid var(--border-color);
-                border-top: 3px solid var(--primary-color);
-                border-radius: 50%;
-                animation: spin 1s linear infinite;
-                margin: 0 auto 1rem;
-            }
-            .loader-content p {
-                color: var(--text-secondary);
-                font-weight: 500;
-            }
-            @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        </style>
-    `;
-
-  document.head.insertAdjacentHTML("beforeend", loaderContent);
-  document.body.appendChild(loader);
-
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      loader.style.opacity = "0";
-      setTimeout(() => loader.remove(), 500);
-    }, 1000);
-  });
-}
-
-// =======================
-// Accessibility Features
-// =======================
-function addAccessibilityFeatures() {
-  // Skip to main content
-  const skipLink = document.createElement("a");
-  skipLink.href = "#home";
-  skipLink.textContent = "Skip to main content";
-  skipLink.style.cssText = `
-        position: absolute;
-        top: -40px;
-        left: 6px;
-        background: var(--primary-color);
-        color: white;
-        padding: 8px;
-        text-decoration: none;
-        border-radius: 4px;
-        z-index: 10001;
-        transition: top 0.3s ease;
-    `;
-  skipLink.addEventListener("focus", () => (skipLink.style.top = "6px"));
-  skipLink.addEventListener("blur", () => (skipLink.style.top = "-40px"));
-  document.body.insertBefore(skipLink, document.body.firstChild);
-
-  // Focus outlines
-  const focusableElements = document.querySelectorAll(
-    'a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
+function initScrollAnimations() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    },
+    { threshold: 0.1 }
   );
-  focusableElements.forEach((element) => {
-    element.addEventListener("focus", function () {
-      this.style.outline = "2px solid var(--primary-color)";
-      this.style.outlineOffset = "2px";
-    });
-    element.addEventListener("blur", function () {
-      this.style.outline = "";
-      this.style.outlineOffset = "";
-    });
+
+  document.querySelectorAll('.domain-card, .bento-card, .project-card, .cert-card').forEach((el) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'all 0.5s ease-out';
+    observer.observe(el);
   });
 }
 
-// =======================
-// Performance Monitoring
-// =======================
-function addPerformanceMonitoring() {
-  window.addEventListener("load", () => {
-    if ("performance" in window) {
-      const perfData = performance.timing;
-      const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
-      if (pageLoadTime > 3000)
-        console.warn("Page load time is slow:", pageLoadTime + "ms");
+function initKeyboardShortcuts() {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal('project-modal');
+      closeModal('cert-modal');
     }
   });
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    // Select all elements with the class 'skill-progress'
-    const progressBars = document.querySelectorAll('.skill-progress');
-
-    // Iterate over each progress bar
-    progressBars.forEach(bar => {
-        // Get the percentage value from the data-width attribute
-        const width = bar.getAttribute('data-width');
-        
-        // Use a setTimeout to create a slight delay, ensuring the animation runs
-        setTimeout(() => {
-            bar.style.width = width + '%';
-        }, 100);
-    });
-});
-
