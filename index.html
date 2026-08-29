@@ -1,14 +1,832 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=Portfolio-C/index.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tharindu Dissanayake | Mechanical & Application Engineer</title>
-    <script>
-      window.location.href = "Portfolio-C/index.html";
-    </script>
+    <meta
+      name="description"
+      content="Portfolio of Tharindu Dissanayake — Mechanical & Application Engineer specializing in CAD design, FEA, full-stack software development, mechatronics, and industrial automation."
+    />
+    <!-- FontAwesome & Google Fonts -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css?v=2" />
+    <link rel="icon" type="image/png" href="assets/images/favicon.ico" />
   </head>
   <body>
-    <p>Redirecting to <a href="Portfolio-C/index.html">Mechanical & Application Engineer Portfolio</a>...</p>
+    <!-- Background Canvas for Interactive Blueprint Grid & Particle Effects -->
+    <canvas id="blueprint-canvas"></canvas>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <div class="mobile-brand">
+        <img
+          src="assets/images/profile.jpg"
+          alt="Tharindu Dissanayake"
+          class="mobile-avatar"
+        />
+        <span>Tharindu Dissanayake</span>
+      </div>
+      <button class="mobile-toggle" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
+
+    <!-- Vertical Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <!-- Profile / Branding -->
+        <div class="logo-section">
+          <div class="profile-avatar-wrapper">
+            <div class="gear-orbit"></div>
+            <div class="profile-pic">
+              <img src="assets/images/profile.jpg" alt="Tharindu Dissanayake" />
+            </div>
+          </div>
+          <h3 class="name">Tharindu D.</h3>
+          <div class="title-badge">
+            <i class="fas fa-gear fa-spin"></i>
+            <span>Mech & App Engineer</span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-menu">
+          <li>
+            <a href="#home" class="nav-link active" data-section="home">
+              <i class="fas fa-microchip"></i><span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="nav-link" data-section="about">
+              <i class="fas fa-user-gear"></i><span>About</span>
+            </a>
+          </li>
+          <li>
+            <a href="#skills" class="nav-link" data-section="skills">
+              <i class="fas fa-sliders"></i><span>Skills</span>
+            </a>
+          </li>
+          <li>
+            <a href="#projects" class="nav-link" data-section="projects">
+              <i class="fas fa-diagram-project"></i><span>Projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="#calculator" class="nav-link" data-section="calculator">
+              <i class="fas fa-calculator"></i><span>Engineering Calc</span>
+            </a>
+          </li>
+          <li>
+            <a href="#certifications" class="nav-link" data-section="certifications">
+              <i class="fas fa-award"></i><span>Certifications</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-section="contact">
+              <i class="fas fa-envelope"></i><span>Contact</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Sidebar Actions & Controls -->
+        <div class="sidebar-actions">
+          <button class="btn-sidebar-cv" onclick="downloadCV()">
+            <i class="fas fa-file-arrow-down"></i>
+            <span>Download Resume</span>
+          </button>
+          
+          <div class="sidebar-controls">
+            <button class="theme-toggle-btn" onclick="toggleTheme()">
+              <i class="fas fa-moon" id="theme-icon"></i>
+              <span id="theme-text">Dark Mode</span>
+            </button>
+
+            <a
+              href="https://linktr.ee/tharindutld"
+              target="_blank"
+              class="social-link-tree"
+              title="Linktree Profile"
+            >
+              <i class="fas fa-link"></i>
+              <span>Links</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+      <!-- HERO SECTION -->
+      <section id="home" class="section hero-section">
+        <div class="hero-grid">
+          <div class="hero-text-col">
+            <div class="hero-badge">
+              <span class="badge-dot"></span>
+              <span>Available for Engineering & Application Roles</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="title-greeting">Hello, I'm</span>
+              <span class="name-gradient">Tharindu Dissanayake</span>
+              <span class="role-typing" id="role-typewriter">Mechanical & Application Engineer</span>
+            </h1>
+
+            <p class="hero-description">
+              Bridging physical mechanical design and modern digital applications. I build precision CAD systems, mechatronic solutions, and high-performance software applications engineered for efficiency.
+            </p>
+
+            <div class="hero-stats-row">
+              <div class="stat-item">
+                <div class="stat-num" data-target="3">0</div>
+                <div class="stat-desc">Years Study/Exp</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-target="8">0</div>
+                <div class="stat-desc">CAD & Software Tools</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-target="10">0</div>
+                <div class="stat-desc">Projects Completed</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-target="5">0</div>
+                <div class="stat-desc">Certifications</div>
+              </div>
+            </div>
+
+            <div class="hero-cta-buttons">
+              <a href="#projects" class="btn-primary-action">
+                <i class="fas fa-compass"></i> Explore Engineering Work
+              </a>
+              <a href="#contact" class="btn-secondary-action">
+                <i class="fas fa-paper-plane"></i> Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Interactive CAD & Blueprint Visual Card -->
+          <div class="hero-visual-col">
+            <div class="hero-visual-card">
+              <div class="cad-visual-header">
+                <div class="window-dots">
+                  <span class="dot-btn dot-red"></span>
+                  <span class="dot-btn dot-yellow"></span>
+                  <span class="dot-btn dot-green"></span>
+                </div>
+                <span class="cad-title-tag"><i class="fas fa-drafting-compass"></i> CAD_Assembly_v2.4.dwg</span>
+              </div>
+
+              <div class="cad-render-box">
+                <div class="blueprint-grid-pattern"></div>
+                <div class="cad-interactive-canvas">
+                  <div class="spinning-gear-visual">
+                    <i class="fas fa-cog"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cad-specs-readout">
+                <div class="spec-line">
+                  <span class="spec-label">Domain:</span>
+                  <span class="spec-val">Mech & Software</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">CAD Standard:</span>
+                  <span class="spec-val">ISO / GD&T</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Stack:</span>
+                  <span class="spec-val">C++ / Python / JS</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Status:</span>
+                  <span class="spec-val" style="color: #10b981;">OPERATIONAL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" class="section">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-user-gear"></i> Profile</span>
+          <h2 class="section-title">About My Engineering Journey</h2>
+          <p class="section-subtitle">Engineering physical systems and powering them with intelligent digital solutions.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text-content">
+            <h3>Engineering Precision Meets Modern Software Architecture</h3>
+            <p class="about-paragraph">
+              I am a passionate Mechanical and Application Engineer with a strong academic foundation in Information Technology (BIT UCSC) and Mechanical Engineering principles. My expertise spans from 3D SolidWorks CAD modeling, thermal/stress analysis (FEA), and manufacturing design (DFM) to full-stack web and application development.
+            </p>
+            <p class="about-paragraph">
+              Whether optimizing mechanical component stress tolerances, configuring telemetry hardware, or developing client-facing web and database applications, I focus on delivering scalable, robust, and elegant solutions.
+            </p>
+
+            <div class="about-domains-grid">
+              <div class="domain-card">
+                <div class="domain-icon"><i class="fas fa-cube"></i></div>
+                <h4>Mechanical CAD & FEA</h4>
+                <p>3D SolidWorks, AutoCAD drafting, GD&T, finite element stress & fluid analysis.</p>
+              </div>
+              <div class="domain-card">
+                <div class="domain-icon"><i class="fas fa-code"></i></div>
+                <h4>Application Engineering</h4>
+                <p>Full-stack web apps, custom software architecture, Node.js, Python & SQL databases.</p>
+              </div>
+              <div class="domain-card">
+                <div class="domain-icon"><i class="fas fa-robot"></i></div>
+                <h4>Mechatronics & IoT</h4>
+                <p>Arduino/ESP32 embedded telemetry, PLC programming, sensor feedback loops.</p>
+              </div>
+              <div class="domain-card">
+                <div class="domain-icon"><i class="fas fa-industry"></i></div>
+                <h4>DFM & Automation</h4>
+                <p>Design for manufacturing, industrial workflow automation, technical problem solving.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-highlights-stack">
+            <div class="highlight-box">
+              <div class="highlight-icon-wrap"><i class="fas fa-graduation-cap"></i></div>
+              <div class="highlight-info">
+                <h4>Education & Qualifications</h4>
+                <p>Bachelor of Information Technology (UG) — University of Colombo School of Computing (UCSC) & Mechanical Engineering Coursework.</p>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-icon-wrap"><i class="fas fa-location-dot"></i></div>
+              <div class="highlight-info">
+                <h4>Base Location</h4>
+                <p>Kurunegala, North Western Province, Sri Lanka (Open to remote & relocation opportunities).</p>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-icon-wrap"><i class="fas fa-bullseye"></i></div>
+              <div class="highlight-info">
+                <h4>Engineering Focus</h4>
+                <p>Custom Industrial Platforms, Application Solutions, CAD/CAE Optimization, Smart Telemetry.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS BENTO GRID SECTION -->
+      <section id="skills" class="section">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-sliders"></i> Competencies</span>
+          <h2 class="section-title">Technical Skills & Metrology</h2>
+          <p class="section-subtitle">Multi-disciplinary technical toolkit across mechanical engineering and software development.</p>
+        </div>
+
+        <div class="skills-nav-tabs">
+          <button class="tab-btn active" onclick="filterSkills('all')"><i class="fas fa-border-all"></i> All Competencies</button>
+          <button class="tab-btn" onclick="filterSkills('mech')"><i class="fas fa-gears"></i> Mechanical & CAD</button>
+          <button class="tab-btn" onclick="filterSkills('app')"><i class="fas fa-code"></i> Application Software</button>
+          <button class="tab-btn" onclick="filterSkills('auto')"><i class="fas fa-microchip"></i> Automation & IoT</button>
+        </div>
+
+        <div class="skills-bento-grid">
+          <!-- Bento Card 1: Mechanical Engineering & CAD -->
+          <div class="bento-card" data-category="mech">
+            <div class="bento-header">
+              <i class="fas fa-cube bento-icon"></i>
+              <h3 class="bento-title">Mechanical & CAD Design</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fas fa-cube" style="color:#06b6d4;"></i> SolidWorks (3D Modeling & Assemblies)</span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="88"></div>
+                </div>
+                <div class="dimension-ticks"><span>| 0</span><span>| ISO 128</span><span>100% |</span></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fas fa-ruler-combined" style="color:#06b6d4;"></i> AutoCAD (2D Drafting & Layouts)</span>
+                  <span class="skill-pct">82%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="82"></div>
+                </div>
+                <div class="dimension-ticks"><span>| 0</span><span>| GD&T</span><span>100% |</span></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fas fa-chart-line" style="color:#06b6d4;"></i> FEA & Stress Analysis (ANSYS)</span>
+                  <span class="skill-pct">75%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="75"></div>
+                </div>
+                <div class="dimension-ticks"><span>| 0</span><span>| Stress/Strain</span><span>100% |</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Card 2: Application Software & Web -->
+          <div class="bento-card" data-category="app">
+            <div class="bento-header">
+              <i class="fas fa-laptop-code bento-icon"></i>
+              <h3 class="bento-title">Application Development</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fab fa-js" style="color:#f59e0b;"></i> JavaScript / ES6+ & HTML5/CSS3</span>
+                  <span class="skill-pct">85%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="85"></div>
+                </div>
+                <div class="dimension-ticks"><span>| DOM</span><span>| Modern Web</span><span>100% |</span></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fab fa-python" style="color:#3b82f6;"></i> Python & Scripting</span>
+                  <span class="skill-pct">80%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="80"></div>
+                </div>
+                <div class="dimension-ticks"><span>| Scripting</span><span>| Data Analysis</span><span>100% |</span></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fas fa-database" style="color:#10b981;"></i> SQL / MySQL & Node.js</span>
+                  <span class="skill-pct">78%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="78"></div>
+                </div>
+                <div class="dimension-ticks"><span>| Relational</span><span>| REST APIs</span><span>100% |</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Card 3: Automation, Controls & Mechatronics -->
+          <div class="bento-card" data-category="auto">
+            <div class="bento-header">
+              <i class="fas fa-microchip bento-icon"></i>
+              <h3 class="bento-title">Automation & Mechatronics</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fas fa-bolt" style="color:#ef4444;"></i> Embedded Systems (Arduino / ESP32)</span>
+                  <span class="skill-pct">82%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="82"></div>
+                </div>
+                <div class="dimension-ticks"><span>| C++</span><span>| Sensors</span><span>100% |</span></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fas fa-gears" style="color:#8b5cf6;"></i> MATLAB & Simulink</span>
+                  <span class="skill-pct">74%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="74"></div>
+                </div>
+                <div class="dimension-ticks"><span>| Math</span><span>| Control Systems</span><span>100% |</span></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-info-header">
+                  <span class="skill-name"><i class="fas fa-industry" style="color:#f97316;"></i> PLC Programming & Sensors</span>
+                  <span class="skill-pct">70%</span>
+                </div>
+                <div class="metrology-bar-wrap">
+                  <div class="metrology-progress" data-width="70"></div>
+                </div>
+                <div class="dimension-ticks"><span>| Ladder</span><span>| Automation</span><span>100% |</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PROJECTS SECTION -->
+      <section id="projects" class="section">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-diagram-project"></i> Portfolio</span>
+          <h2 class="section-title">Featured Engineering Projects</h2>
+          <p class="section-subtitle">Real-world applications, custom mechanical solutions, and intelligent platforms.</p>
+        </div>
+
+        <div class="projects-filter-bar">
+          <button class="filter-pill active" onclick="filterProjects('all')">All Work</button>
+          <button class="filter-pill" onclick="filterProjects('app')">Applications & Platforms</button>
+          <button class="filter-pill" onclick="filterProjects('mech')">Mechanical & CAD</button>
+          <button class="filter-pill" onclick="filterProjects('iot')">IoT & Mechatronics</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card" data-category="app">
+            <div class="project-banner">
+              <i class="fas fa-cogs project-banner-icon"></i>
+              <span class="project-category-tag">Application Platform</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Autohub — Service & Maintenance Manager</h3>
+              <p class="project-desc">
+                An industrial-grade platform designed for tracking vehicle mechanics, oil changes, engine repair logs, and service dispatch schedules.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-chip">HTML5/CSS3</span>
+                <span class="tech-chip">PHP</span>
+                <span class="tech-chip">MySQL</span>
+                <span class="tech-chip">Service Logic</span>
+              </div>
+              <div class="project-footer-actions">
+                <button class="btn-details-modal" onclick="openProjectModal('autohub')">
+                  <i class="fas fa-circle-info"></i> View Specs
+                </button>
+                <div class="project-external-links">
+                  <a href="https://autohub-project.onrender.com/" target="_blank" class="ext-icon-link" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/tharindutld/my-projects/tree/004667234311e4baa403f4f219e1a35471165011/Auto-hub" target="_blank" class="ext-icon-link" title="GitHub Source"><i class="fab fa-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card" data-category="app">
+            <div class="project-banner">
+              <i class="fas fa-car-side project-banner-icon"></i>
+              <span class="project-category-tag">Web Application</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">SoapyRide Service Dispatcher</h3>
+              <p class="project-desc">
+                A full-featured booking and service application with JWT authentication, custom form validations, and service scheduling APIs.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-chip">Node.js</span>
+                <span class="tech-chip">Express.js</span>
+                <span class="tech-chip">MongoDB</span>
+                <span class="tech-chip">REST API</span>
+              </div>
+              <div class="project-footer-actions">
+                <button class="btn-details-modal" onclick="openProjectModal('soapyride')">
+                  <i class="fas fa-circle-info"></i> View Specs
+                </button>
+                <div class="project-external-links">
+                  <a href="https://soapyride.vercel.app/" target="_blank" class="ext-icon-link" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/tharindutld/projects/tree/de8469166c375e1ec8133ded39f45b89a5bb365c/SoapyRide" target="_blank" class="ext-icon-link" title="GitHub Source"><i class="fab fa-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card" data-category="mech">
+            <div class="project-banner">
+              <i class="fas fa-drafting-compass project-banner-icon"></i>
+              <span class="project-category-tag">Mechanical CAD & FEA</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Precision Mechanical Component Assembly</h3>
+              <p class="project-desc">
+                Comprehensive 3D CAD modeling of mechanical gearboxes and structural joints featuring GD&T tolerances and FEA stress analysis in SolidWorks.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-chip">SolidWorks</span>
+                <span class="tech-chip">AutoCAD</span>
+                <span class="tech-chip">ANSYS FEA</span>
+                <span class="tech-chip">GD&T</span>
+              </div>
+              <div class="project-footer-actions">
+                <button class="btn-details-modal" onclick="openProjectModal('cadfea')">
+                  <i class="fas fa-circle-info"></i> View Specs
+                </button>
+                <div class="project-external-links">
+                  <a href="#" class="ext-icon-link" title="CAD Schematics" onclick="alert('CAD Schematics available upon request'); return false;"><i class="fas fa-cube"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-card" data-category="iot">
+            <div class="project-banner">
+              <i class="fas fa-cloud-sun project-banner-icon"></i>
+              <span class="project-category-tag">IoT & Telemetry</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Smart Environmental Telemetry Station</h3>
+              <p class="project-desc">
+                Real-time weather and sensor data monitoring telemetry app communicating with public weather APIs and sensor microcontrollers.
+              </p>
+              <div class="project-tech-tags">
+                <span class="tech-chip">JavaScript</span>
+                <span class="tech-chip">REST API</span>
+                <span class="tech-chip">HTML5/CSS3</span>
+                <span class="tech-chip">Sensors</span>
+              </div>
+              <div class="project-footer-actions">
+                <button class="btn-details-modal" onclick="openProjectModal('weather')">
+                  <i class="fas fa-circle-info"></i> View Specs
+                </button>
+                <div class="project-external-links">
+                  <a href="https://projects-zeta-snowy.vercel.app/" target="_blank" class="ext-icon-link" title="Live Demo"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/tharindutld/my-projects/tree/004667234311e4baa403f4f219e1a35471165011/Weather%20App" target="_blank" class="ext-icon-link" title="GitHub Source"><i class="fab fa-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE ENGINEERING CALCULATOR SECTION -->
+      <section id="calculator" class="section">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-calculator"></i> Interactive Utility</span>
+          <h2 class="section-title">Engineering Beam & Torque Calculator</h2>
+          <p class="section-subtitle">Test live mechanical engineering calculations directly on the web browser.</p>
+        </div>
+
+        <div class="engineering-widget-wrapper">
+          <div class="widget-header">
+            <div class="widget-title">
+              <i class="fas fa-gears" style="color:var(--primary-accent);"></i>
+              <span>Mechanical Bending Stress & Power Estimator</span>
+            </div>
+            <span class="cad-title-tag">Formulas: σ = (M*c)/I | P = (2*π*N*T)/60</span>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-form-group">
+              <div class="input-row">
+                <label for="calc-force">Applied Force / Load (N):</label>
+                <input type="number" id="calc-force" value="1500" min="1" step="10" oninput="calculateEngineeringValues()" />
+              </div>
+
+              <div class="input-row">
+                <label for="calc-length">Beam Length (m):</label>
+                <input type="number" id="calc-length" value="2.5" min="0.1" step="0.1" oninput="calculateEngineeringValues()" />
+              </div>
+
+              <div class="input-row">
+                <label for="calc-rpm">Shaft Speed (RPM):</label>
+                <input type="number" id="calc-rpm" value="1450" min="1" step="50" oninput="calculateEngineeringValues()" />
+              </div>
+            </div>
+
+            <div class="calc-output-box">
+              <span class="spec-label">ESTIMATED MAXIMUM BENDING MOMENT:</span>
+              <div class="calc-val-display" id="calc-moment-result">3,750 N·m</div>
+
+              <span class="spec-label" style="margin-top: 1rem; display:block;">ESTIMATED SHAFT POWER (AT MOMENT):</span>
+              <div class="calc-val-display" id="calc-power-result" style="color: var(--secondary-accent);">569.4 kW</div>
+
+              <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.8rem;">
+                <i class="fas fa-circle-check" style="color:#10b981;"></i> Calculated in real-time via client JavaScript engineering algorithm.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS & TIMELINE SECTION -->
+      <section id="certifications" class="section">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-award"></i> Credentials</span>
+          <h2 class="section-title">Certifications & Milestones</h2>
+          <p class="section-subtitle">Formal training, mechanical certifications, and academic progress.</p>
+        </div>
+
+        <div class="certs-grid">
+          <div class="cert-card">
+            <div class="cert-top">
+              <span class="cert-badge"><i class="fas fa-check"></i> VERIFIED</span>
+              <span class="cad-title-tag">CAD / CAE</span>
+            </div>
+            <h3 class="cert-title">SolidWorks Mechanical Design</h3>
+            <p class="cert-issuer">3D Modeling, Assembly & Drafting Certification Principles</p>
+            <button class="btn-secondary-action" style="padding: 0.5rem 1rem; font-size: 0.82rem; margin-top: 0.5rem;" onclick="showCertModal('SolidWorks Mechanical Design Certification')">View Certificate</button>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-top">
+              <span class="cert-badge"><i class="fas fa-check"></i> VERIFIED</span>
+              <span class="cad-title-tag">SOFTWARE</span>
+            </div>
+            <h3 class="cert-title">Full-Stack Web Development</h3>
+            <p class="cert-issuer">Modern JavaScript, Node.js, HTML5 & Database Management</p>
+            <button class="btn-secondary-action" style="padding: 0.5rem 1rem; font-size: 0.82rem; margin-top: 0.5rem;" onclick="showCertModal('Full-Stack Software Engineering Credential')">View Certificate</button>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-top">
+              <span class="cert-badge"><i class="fas fa-check"></i> VERIFIED</span>
+              <span class="cad-title-tag">MECHATRONICS</span>
+            </div>
+            <h3 class="cert-title">PLC & Industrial Automation</h3>
+            <p class="cert-issuer">Ladder Logic Programming & Microcontroller Sensor Integration</p>
+            <button class="btn-secondary-action" style="padding: 0.5rem 1rem; font-size: 0.82rem; margin-top: 0.5rem;" onclick="showCertModal('PLC & Industrial Automation Fundamentals')">View Certificate</button>
+          </div>
+        </div>
+
+        <!-- Academic & Experience Timeline -->
+        <div class="timeline-wrapper">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="timeline-year">2023 — PRESENT</span>
+              <h3 class="timeline-role">Bachelor of Information Technology (BIT) Undergraduate</h3>
+              <p class="timeline-org">University of Colombo School of Computing (UCSC)</p>
+              <p style="font-size: 0.92rem; color: var(--text-secondary);">Focusing on software development, relational databases, data structures, algorithms, and application engineering.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="timeline-year">2022 — PRESENT</span>
+              <h3 class="timeline-role">Mechanical & Application Engineering Projects</h3>
+              <p class="timeline-org">Independent & Academic Work</p>
+              <p style="font-size: 0.92rem; color: var(--text-secondary);">Designing 3D SolidWorks components, performing FEA stress analysis, and building full-stack web applications for real-world clients.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-envelope"></i> Connect</span>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-subtitle">Open for mechanical design engineering, application engineering, and mechatronic opportunities.</p>
+        </div>
+
+        <div class="contact-container">
+          <div class="contact-cards-stack">
+            <div class="contact-card-item">
+              <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+              <div class="contact-details">
+                <h4>Email Me</h4>
+                <p>tharindutld@gmail.com</p>
+                <a href="mailto:tharindutld@gmail.com" class="contact-link-action">Send direct email &rarr;</a>
+              </div>
+            </div>
+
+            <div class="contact-card-item">
+              <div class="contact-icon-box"><i class="fab fa-whatsapp"></i></div>
+              <div class="contact-details">
+                <h4>WhatsApp / Call</h4>
+                <p>+94 71 910 8628</p>
+                <a href="https://wa.me/94719108628" target="_blank" class="contact-link-action">Chat on WhatsApp &rarr;</a>
+              </div>
+            </div>
+
+            <div class="contact-card-item">
+              <div class="contact-icon-box"><i class="fab fa-linkedin-in"></i></div>
+              <div class="contact-details">
+                <h4>LinkedIn</h4>
+                <p>Tharindu Dissanayake</p>
+                <a href="https://www.linkedin.com/in/tharindul-dissanayake" target="_blank" class="contact-link-action">Connect on LinkedIn &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-box">
+            <form id="contact-form" onsubmit="handleFormSubmit(event)">
+              <div class="form-group-row">
+                <div class="form-field">
+                  <label for="name">Your Name *</label>
+                  <input type="text" id="name" name="name" placeholder="John Doe" required />
+                </div>
+                <div class="form-field">
+                  <label for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" placeholder="john@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="subject">Subject *</label>
+                <input type="text" id="subject" name="subject" placeholder="Engineering Inquiry / Job Opportunity" required />
+              </div>
+
+              <div class="form-field">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="5" placeholder="Describe your project, engineering inquiry, or opportunity..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit-form" id="submit-btn">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <p>&copy; 2026 Tharindu Dissanayake — Mechanical & Application Engineer.</p>
+      </footer>
+    </main>
+
+    <!-- PROJECT DETAILS MODAL -->
+    <div class="modal-backdrop" id="project-modal">
+      <div class="modal-card-box">
+        <button class="modal-close-btn" onclick="closeModal('project-modal')">&times;</button>
+        <h3 id="modal-project-title" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-primary);">Project Specifications</h3>
+        <p id="modal-project-desc" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;"></p>
+        <div id="modal-project-details"></div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATE VIEW MODAL -->
+    <div class="modal-backdrop" id="cert-modal">
+      <div class="modal-card-box" style="text-align: center;">
+        <button class="modal-close-btn" onclick="closeModal('cert-modal')">&times;</button>
+        <i class="fas fa-certificate" style="font-size: 3.5rem; color: var(--primary-accent); margin-bottom: 1rem;"></i>
+        <h3 id="cert-modal-name" style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem;">Verified Certificate</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Issued to Tharindu Dissanayake for technical mastery and verified completion.</p>
+        <button class="btn-primary-action" onclick="closeModal('cert-modal')">Close Preview</button>
+      </div>
+    </div>
+
+    <!-- AI ASSISTANT CHATBOT FLOATING TRIGGER -->
+    <button class="chatbot-trigger-btn" id="chatbot-trigger" onclick="toggleChatbotWindow()" title="Engineering AI Assistant">
+      <span class="chatbot-badge"></span>
+      <i class="fas fa-robot" id="chat-trigger-icon"></i>
+    </button>
+
+    <!-- AI ASSISTANT CHATBOT WINDOW -->
+    <div class="chatbot-window" id="chatbot-window">
+      <div class="chatbot-header">
+        <div class="chatbot-title-box">
+          <div class="chatbot-avatar">
+            <i class="fas fa-microchip"></i>
+          </div>
+          <div class="chatbot-header-info">
+            <h4>Tharindu AI</h4>
+            <span><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Online & Ready</span>
+          </div>
+        </div>
+        <div class="chatbot-header-actions">
+          <button class="chat-action-icon" onclick="clearChatHistory()" title="Clear Chat"><i class="fas fa-trash-can"></i></button>
+          <button class="chat-action-icon" onclick="toggleChatbotWindow()" title="Close Chat"><i class="fas fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- Messages Area -->
+      <div class="chatbot-messages-area" id="chat-messages">
+        <!-- Initial Welcome AI Message -->
+        <div class="chat-msg ai">
+          <div class="chat-msg-bubble">
+            Hello! I am Tharindu's AI Assistant. Ask me anything about his Mechanical CAD skills, Software Engineering experience, Projects, or Contact info!
+          </div>
+          <span class="chat-time">Just now</span>
+        </div>
+
+        <!-- Prompt Pills -->
+        <div class="chat-prompt-chips" id="chat-prompt-chips">
+          <button class="chat-chip-btn" onclick="sendPromptChip('Tell me about your Mechanical CAD skills')">⚙️ CAD & FEA Skills</button>
+          <button class="chat-chip-btn" onclick="sendPromptChip('What software and programming languages do you know?')">💻 Software Stack</button>
+          <button class="chat-chip-btn" onclick="sendPromptChip('Show me your top engineering projects')">🚀 Top Projects</button>
+          <button class="chat-chip-btn" onclick="sendPromptChip('How can I contact Tharindu?')">📞 Contact Info</button>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="chatbot-input-bar">
+        <input type="text" class="chat-input-field" id="chat-input" placeholder="Type an engineering query..." onkeydown="handleChatKeyDown(event)" />
+        <button class="chat-send-btn" onclick="sendMessageFromInput()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <!-- External EmailJS & Custom Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/chatbot.js"></script>
   </body>
 </html>
