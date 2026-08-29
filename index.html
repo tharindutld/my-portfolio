@@ -28,11 +28,16 @@
           alt="Tharindu Dissanayake"
           class="mobile-avatar"
         />
-        <span>Tharindu Dissanayake</span>
+        <span>Tharindu D.</span>
       </div>
-      <button class="mobile-toggle" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
-        <i class="fas fa-bars"></i>
-      </button>
+      <div class="mobile-header-actions" style="display: flex; align-items: center; gap: 0.75rem;">
+        <button class="mobile-theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme" style="background:none; border:none; color:var(--text-primary); font-size:1.2rem; cursor:pointer;">
+          <i class="fas fa-moon" id="mobile-theme-icon"></i>
+        </button>
+        <button class="mobile-toggle" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
     </header>
 
     <!-- Sidebar Overlay for Mobile -->

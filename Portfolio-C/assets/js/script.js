@@ -31,16 +31,33 @@ function toggleTheme() {
 
 function updateThemeUI(theme) {
   const icon = document.getElementById('theme-icon');
+  const mobileIcon = document.getElementById('mobile-theme-icon');
   const text = document.getElementById('theme-text');
-  if (!icon || !text) return;
 
   if (theme === 'dark') {
-    icon.className = 'fas fa-moon';
-    text.textContent = 'Dark Mode';
+    if (icon) icon.className = 'fas fa-moon';
+    if (mobileIcon) mobileIcon.className = 'fas fa-moon';
+    if (text) text.textContent = 'Dark Mode';
   } else {
-    icon.className = 'fas fa-sun';
-    text.textContent = 'Light Mode';
+    if (icon) icon.className = 'fas fa-sun';
+    if (mobileIcon) mobileIcon.className = 'fas fa-sun';
+    if (text) text.textContent = 'Light Mode';
   }
+}
+
+/* --- MOBILE NAVIGATION DRAWER CONTROLS --- */
+function toggleMobileSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+  if (sidebar) sidebar.classList.toggle('active');
+  if (overlay) overlay.classList.toggle('active');
+}
+
+function closeMobileSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+  if (sidebar) sidebar.classList.remove('active');
+  if (overlay) overlay.classList.remove('active');
 }
 
 /* --- INTERACTIVE BLUEPRINT HTML5 CANVAS --- */
@@ -441,6 +458,12 @@ function downloadCV() {
 function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('.section');
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      closeMobileSidebar();
+    });
+  });
 
   window.addEventListener('scroll', () => {
     let current = '';
